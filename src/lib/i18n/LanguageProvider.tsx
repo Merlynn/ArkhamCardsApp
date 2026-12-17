@@ -5,7 +5,8 @@ import { useSelector } from 'react-redux';
 
 import LanguageContext, { LanguageContextType } from './LanguageContext';
 import { getSystemLanguage } from '@lib/i18n';
-import { getAudioLangPreference, getLangChoice, hasDissonantVoices } from '@reducers';
+import { getAudioLangPreference, getLangChoice, hasDissonantVoices, hasPatreon } from '@reducers';
+import { USE_PATREON_AUDIO } from '@lib/env';
 import { useMyProfile } from '@data/remote/hooks';
 import { User_Flag_Type_Enum } from '@generated/graphql/apollo-schema';
 import { changeLocale } from '@app/i18n';
@@ -21,7 +22,7 @@ interface Props {
 let eventListenerInitialized: boolean = false;
 let currentSystemLang: string | undefined = undefined;
 
-const LOCALIZED_CARD_TRAITS = new Set(['fr', 'ru', 'de', 'zh', 'zh-cn', 'ko', 'pl']);
+const LOCALIZED_CARD_TRAITS = new Set(['fr', 'ru', 'de', 'zh', 'zh-cn', 'ko', 'pl', 'pt']);
 
 function getListSeperator(lang: string): string {
   switch (lang) {
@@ -82,7 +83,7 @@ export default function LanguageProvider({ children }: Props) {
     clearAssetCache();
   }, [lang]);
 
-  const hasDV = useSelector(hasDissonantVoices);
+  const hasDV = useSelector(USE_PATREON_AUDIO ? hasPatreon : hasDissonantVoices);
   const [profile] = useMyProfile(true);
   const audioLangs = useMemo(() => {
     switch (audioLangChoice) {

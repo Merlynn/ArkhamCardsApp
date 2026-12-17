@@ -5,8 +5,11 @@ import {
   ChaosTokenModifier,
   SimpleChaosTokenValue,
 } from '@data/scenario/types';
-import { AttachableDefinition, Pack } from '@actions/types';
+import { AttachableDefinition, COB, EOE, CIRCUS_EX_MORTIS, Pack } from '@actions/types';
 import { JOE_DIAMOND_CODE } from '@data/deck/specialCards';
+import { RANDOM_BASIC_WEAKNESS, ACE_OF_RODS_CODE } from '@data/cardCodes';
+
+export { RANDOM_BASIC_WEAKNESS, ACE_OF_RODS_CODE };
 import { ListCard } from '@data/types/ListCard';
 
 export type TypeCodeType =
@@ -138,7 +141,9 @@ export type SpecialChaosTokenType =
   | 'tablet'
   | 'elder_thing'
   | 'auto_fail'
-  | 'elder_sign';
+  | 'elder_sign'
+  | 'blood'
+  | 'moon';
 
 export type ChaosTokenType =
   | '+1'
@@ -155,7 +160,9 @@ export type ChaosTokenType =
 
 export function isSpecialToken(token: ChaosTokenType) {
   switch (token) {
+    case 'moon':
     case 'frost':
+    case 'blood':
     case 'bless':
     case 'curse':
     case 'skull':
@@ -170,11 +177,50 @@ export function isSpecialToken(token: ChaosTokenType) {
   }
 }
 
+export const CAMPAIGN_SPECIFIC_TOKENS: { [token: string]: string | undefined } = {
+  // Getters: a circular import with @actions/types means these constants are
+  // still undefined when this module is first evaluated.
+  get blood() {
+    return COB;
+  },
+  get frost() {
+    return EOE;
+  },
+  get moon() {
+    return CIRCUS_EX_MORTIS;
+  },
+};
+
 export const POOL_CURRENT_PACKS = [];
 export const POOL_INVESTIGATOR_CYCLE = 'cycle:investigator';
-export const POOL_INVESTIGATOR_CH2_CYCLE = 'cycle:investigator_ch2';
+// Canonical chapter 2 investigator cycle code. This matches the cycle_code used by the
+// card data (and by arkham.build) so that card pools round-trip between the two apps.
+export const POOL_INVESTIGATOR_CH2_CYCLE = 'cycle:investigator_decks_ch2';
+// Legacy code previously written by ArkhamCards for the chapter 2 investigator cycle.
+// Still accepted when resolving existing decks.
+export const POOL_INVESTIGATOR_CH2_CYCLE_LEGACY = 'cycle:investigator_ch2';
+export const POOL_CORE_CYCLE = 'cycle:core';
+export const POOL_CORE_CH2_CYCLE = 'cycle:core_ch2';
 export const POOL_INVESTIGATOR_PACKS = ['nat','har','win','jac','ste'];
 export const POOL_INVESTIGATOR_CH2_PACKS = ['and','car','mar','mig','tom'];
+export const POOL_CORE_PACKS = ['core', 'rcore', 'rtnotz'];
+export const POOL_CORE_CH2_PACKS = ['core_2026'];
+
+// The non-core, non-investigator deckbuilding cycles that make up each chapter, keyed by
+// their card-pool code (as understood by expandPackCode).
+export const POOL_CHAPTER_1_CYCLES = ['dwlp','ptcp','tfap','tcup','tdep','ticp','eoep','tskp','fhvp','tdcp'];
+export const POOL_CHAPTER_2_CYCLES = ['cob'];
+
+/**
+ * The full deckbuilding card pool for a given chapter, expressed as cycle codes.
+ * Chapter 1: the original core era (core set + chapter 1 investigator decks + all chapter 1 cycles).
+ * Chapter 2: the revised core era (core_2026 + chapter 2 investigator decks + all chapter 2 cycles).
+ */
+export function chapterCardPool(chapter: 1 | 2): string[] {
+  return chapter === 2
+    ? [POOL_CORE_CH2_CYCLE, POOL_INVESTIGATOR_CH2_CYCLE, ...POOL_CHAPTER_2_CYCLES]
+    : [POOL_CORE_CYCLE, POOL_INVESTIGATOR_CYCLE, ...POOL_CHAPTER_1_CYCLES];
+}
 
 export const CHAOS_TOKENS: ChaosTokenType[] = [
   '+1',
@@ -188,6 +234,8 @@ export const CHAOS_TOKENS: ChaosTokenType[] = [
   '-7',
   '-8',
   'frost',
+  'blood',
+  'moon',
   'skull',
   'cultist',
   'tablet',
@@ -218,8 +266,10 @@ export const CHAOS_TOKEN_ORDER: ChaosBag = {
   auto_fail: 14,
   elder_sign: 15,
   frost: 16,
-  bless: 17,
-  curse: 18,
+  blood: 17,
+  moon: 18,
+  bless: 19,
+  curse: 20,
 };
 
 export const SPECIAL_TOKENS: SpecialChaosTokenType[] = [
@@ -230,11 +280,15 @@ export const SPECIAL_TOKENS: SpecialChaosTokenType[] = [
   'auto_fail',
   'elder_sign',
   'frost',
+  'blood',
+  'moon',
   'bless',
   'curse',
 ];
 
 export const CHAOS_TOKEN_COLORS: { [skill: string]: string } = {
+  moon: '#1d4759',
+  blood: '#C22026',
   frost: '#2F3649',
   tablet: '#003961',
   elder_thing: '#4e1a45',
@@ -250,6 +304,10 @@ export function chaosTokenName(token: ChaosTokenType) {
       return t`Bless`;
     case 'curse':
       return t`Curse`;
+    case 'moon':
+      return t`Moon`;
+    case 'blood':
+      return t`Blood`;
     case 'skull':
       return t`Skull`;
     case 'cultist':
@@ -296,6 +354,10 @@ export function getChaosTokenValue(
       return { modifier: 2, reveal_another: 1 };
     case 'curse':
       return { modifier: -2, reveal_another: 1 };
+    case 'blood':
+      return { modifier: -1, reveal_another: 1 };
+    case 'moon':
+      return { modifier: 0, reveal_another: 1 };
     case 'auto_fail':
       return { modifier: 'auto_fail' };
     case 'skull':
@@ -344,6 +406,8 @@ export const CHAOS_BAG_TOKEN_COUNTS: ChaosBag = {
   '-7': 1,
   '-8': 1,
   frost: 8,
+  blood: 12,
+  moon: 6,
   skull: 4,
   cultist: 4,
   tablet: 4,
@@ -362,14 +426,13 @@ export const SHREWD_ANALYSIS_CODE = '04106';
 export const PARALLEL_SKIDS_CODE = '90008';
 export const PARALLEL_AGNES_CODE = '90017';
 export const BODY_OF_A_YITHIAN = '04244';
-export const RANDOM_BASIC_WEAKNESS = '01000';
 export const BASIC_WEAKNESS_CHOICE = 'zci_00004';
 export const CUSTOM_INVESTIGATOR = 'custom_001';
 export const VERSATILE_CODE = '06167';
+export const COLLECTOR_CODE = '12181';
 export const ON_YOUR_OWN_CODE = '53010';
 export const DEJA_VU_CODE = '60531';
 export const ANCESTRAL_KNOWLEDGE_CODE = '07303';
-export const ACE_OF_RODS_CODE = '05040';
 export const FORCED_LEARNING_CODE = '08031'; // Deck size +15
 export const UNDERWORLD_SUPPORT_CODE = '08046';
 export const DOWN_THE_RABBIT_HOLE_CODE = '08059';
@@ -643,23 +706,12 @@ export function getCardPoolSections(): {
     {
       type: 'core',
       section: t`Core set`,
-      packs: ['core', 'rcore', 'core_2026'],
+      packs: ['core', 'rcore', 'core_ch2'],
     },
     {
       type: 'limited',
       section: t`Cycles`,
-      packs: [
-        'dwlp',
-        'ptcp',
-        'tfap',
-        'tcup',
-        'tdep',
-        'ticp',
-        'eoep',
-        'tskp',
-        'fhvp',
-        'tdcp',
-      ],
+      packs: [...POOL_CHAPTER_1_CYCLES, ...POOL_CHAPTER_2_CYCLES],
     },
     {
       type: 'custom',
@@ -826,7 +878,8 @@ export function reprintPackToPack(pack: ReprintPack): Pack {
 
 /**
  * Expands a pack code into its physical pack codes.
- * - If it's POOL_INVESTIGATOR_CYCLE, expands to all investigator packs
+ * - If it's a virtual `cycle:` code (e.g. cycle:investigator, cycle:core_ch2), expands to
+ *   the physical packs for that cycle. This is the interchange format shared with arkham.build.
  * - If it's a special/virtual pack (like ptcp, dwlp), expands to its physical packs
  * - Also includes Return To packs for card pool purposes
  * - Otherwise returns the pack code as-is
@@ -836,7 +889,13 @@ export function expandPackCode(packCode: string): string[] {
     case POOL_INVESTIGATOR_CYCLE:
       return POOL_INVESTIGATOR_PACKS;
     case POOL_INVESTIGATOR_CH2_CYCLE:
+    case POOL_INVESTIGATOR_CH2_CYCLE_LEGACY:
       return POOL_INVESTIGATOR_CH2_PACKS;
+    case POOL_CORE_CYCLE:
+      return POOL_CORE_PACKS;
+    case POOL_CORE_CH2_CYCLE:
+    case 'core_ch2':
+      return POOL_CORE_CH2_PACKS;
     default: {
       const specialPack = SPECIAL_PACKS.find(sp => sp.code === packCode);
       if (specialPack) {
@@ -851,6 +910,11 @@ export function expandPackCode(packCode: string): string[] {
       // Include Return To pack for core set
       if (packCode === 'core' || packCode === 'rcore') {
         return [packCode, 'rtnotz'];
+      }
+      // An unrecognized `cycle:` code (e.g. from a newer client) should contribute no packs
+      // rather than leaking the literal `cycle:...` string into a pack_code filter.
+      if (packCode.startsWith('cycle:')) {
+        return [];
       }
       return [packCode];
     }
@@ -871,6 +935,21 @@ function getReturnToPack(cyclePackCode: string): string | undefined {
   }
 }
 
+const CHAPTER_2_PACK_CODES = new Set(['mar', 'mig', 'tom', 'car', 'core_2026', 'cob']);
+
+export function getPackChapter(pack: Pack): number | undefined {
+  if (pack.chapter !== undefined) {
+    return pack.chapter;
+  }
+  if (pack.code.startsWith('z')) {
+    return undefined;
+  }
+  if (CHAPTER_2_PACK_CODES.has(pack.code)) {
+    return 2;
+  }
+  return 1;
+}
+
 export function cycleName(position: string): string {
   switch (position) {
     case '1': return t`Core Set`;
@@ -886,6 +965,7 @@ export function cycleName(position: string): string {
     case '10': return t`The Feast of Hemlock Vale`;
     case '11': return t`The Drowned City`;
     case '12': return t`Core (2026)`;
+    case '13': return t`Small Campaign Expansions`;
     case '50': return t`Return to...`;
     case '60': return t`Investigator Starter Decks`;
     case '61': return t`Investigator Decks`;

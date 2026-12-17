@@ -38,7 +38,7 @@ module.exports = {
   expo: {
     name: 'ArkhamCards',
     slug: 'arkhamcards',
-    version: '6.1.4',
+    version: '6.4.1',
     jsEngine: 'hermes',
     orientation: 'default',
     userInterfaceStyle: 'automatic',
@@ -62,6 +62,10 @@ module.exports = {
       OAUTH_SITE: env.OAUTH_SITE || process.env.OAUTH_SITE,
       OAUTH_CLIENT_ID: env.OAUTH_CLIENT_ID || process.env.OAUTH_CLIENT_ID,
       OAUTH_CLIENT_SECRET: env.OAUTH_CLIENT_SECRET || process.env.OAUTH_CLIENT_SECRET,
+      // Set to 'true' to use Patreon for audio access instead of Dissonant Voices
+      USE_PATREON_AUDIO: env.USE_PATREON_AUDIO || process.env.USE_PATREON_AUDIO || 'false',
+      ARKHAM_BUILD_CLIENT_ID: env.ARKHAM_BUILD_CLIENT_ID || process.env.ARKHAM_BUILD_CLIENT_ID,
+      ARKHAM_BUILD_CLIENT_SECRET: env.ARKHAM_BUILD_CLIENT_SECRET || process.env.ARKHAM_BUILD_CLIENT_SECRET,
     },
     assetBundlePatterns: [
       'assets/*.ttf',
@@ -82,6 +86,7 @@ module.exports = {
         UIViewControllerBasedStatusBarAppearance: true,
         ITSAppUsesNonExemptEncryption: false,
         UIBackgroundModes: ['audio'],
+        NSPhotoLibraryUsageDescription: 'Used to share images to social media',
       },
       entitlements: {
         'com.apple.developer.applesignin': ['Default'],
@@ -100,13 +105,16 @@ module.exports = {
         'android.permission.RECORD_AUDIO',
         'android.permission.MODIFY_AUDIO_SETTINGS',
       ],
-      versionCode: 4195572,
+      versionCode: 4200019,
     },
     locales: {
       'ko': './assets/i18n-app/ko.metadata.json',
     },
     plugins: [
       './plugins/withRNScreensFragmentFactory.js',
+      './plugins/withFmtXcode16Fix.js',
+      './plugins/withFixFindShadowNodeRace.js',
+      '@react-native-vector-icons/icomoon',
       [
         'react-native-edge-to-edge',
         {
@@ -124,23 +132,26 @@ module.exports = {
           ],
         },
       ],
+      '@react-native-google-signin/google-signin',
       '@react-native-firebase/app',
       '@react-native-firebase/auth',
       '@react-native-firebase/crashlytics',
+      './plugins/withCrashlyticsNativeSymbols.js',
       [
         'expo-build-properties',
         {
           ios: {
             useFrameworks: 'static',
-            deploymentTarget: '15.1',
+            deploymentTarget: '16.4',
             podfileProperties: {
               RNFirebaseAnalyticsWithoutAdIdSupport: true,
             },
           },
           android: {
-            compileSdkVersion: 35,
-            targetSdkVersion: 35,
-            buildToolsVersion: '35.0.0',
+            compileSdkVersion: 36,
+            targetSdkVersion: 36,
+            buildToolsVersion: '36.0.0',
+            useLegacyPackaging: true,
           },
         },
       ],
@@ -164,8 +175,8 @@ module.exports = {
         'expo-font',
         {
           fonts: [
+            // Text fonts (loaded via expo-font)
             './assets/AboutDead.ttf',
-            './assets/ages.ttf',
             './assets/Alegreya-Bold.ttf',
             './assets/Alegreya-BoldItalic.ttf',
             './assets/Alegreya-ExtraBold.ttf',
@@ -175,43 +186,23 @@ module.exports = {
             './assets/Alegreya-MediumItalic.ttf',
             './assets/Alegreya-Regular.ttf',
             './assets/AlegreyaSC-Medium.ttf',
-            './assets/alice.ttf',
             './assets/AnkeCalligraphicFG.ttf',
-            './assets/app.ttf',
             './assets/Arkhamic.ttf',
-            './assets/arkhamicons.ttf',
-            './assets/arkhamslim.ttf',
-            './assets/carcosa.ttf',
-            './assets/cardicons.ttf',
             './assets/Caveat.ttf',
-            './assets/circle.ttf',
-            './assets/circusexmortis.ttf',
             './assets/Conkordia.ttf',
-            './assets/coreset.ttf',
-            './assets/core_2026.ttf',
             './assets/cost.ttf',
-            './assets/cyclopean.ttf',
-            './assets/dark_matter.ttf',
             './assets/DMSerifDisplay-Italic.ttf',
             './assets/DMSerifDisplay-Regular.ttf',
-            './assets/dreameaters.ttf',
-            './assets/drowned.ttf',
-            './assets/dunwich.ttf',
-            './assets/edge.ttf',
-            './assets/forgotten.ttf',
-            './assets/hemlock.ttf',
-            './assets/innsmouth.ttf',
-            './assets/oz.ttf',
-            './assets/scarlet.ttf',
-            './assets/standalone.ttf',
             './assets/Teutonic RU.ttf',
             './assets/Teutonic.ttf',
-            './assets/tokens.ttf',
             './assets/TT2020StyleE-Regular.ttf',
+            // IcoMoon icon fonts are now bundled by @react-native-vector-icons/icomoon
+            // via rnvi-fonts/icomoon/ — see scripts/copy-rnvi-fonts.js
           ],
         },
       ],
       'expo-audio',
+      'expo-image',
     ],
   },
 };

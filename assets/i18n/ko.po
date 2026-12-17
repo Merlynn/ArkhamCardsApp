@@ -178,7 +178,6 @@ msgid "Each investigator pays ${ entry.xpCost } experience point to play this sc
 msgid_plural "Each investigator pays ${ entry.xpCost } experience points to play this scenario."
 msgstr[0] "이 이야기를 즐기려면 각 조사자는 경험치 ${ entry.xpCost }점씩을 소비해야 합니다."
 
-#. This is a deck upgrade action.
 msgid ""
 "Looks like you are trying to undo a deck upgrade.\n"
 "\n"
@@ -2852,10 +2851,6 @@ msgstr "마지막 향상"
 msgid "Add cards"
 msgstr "카드 추가"
 
-#, javascript-format
-msgid "Deck #${ deck.id }"
-msgstr "덱 #${ deck.id }"
-
 msgid "Tools"
 msgstr "도구"
 
@@ -4689,9 +4684,6 @@ msgstr "아컴카드 계정에 로그인하면 기기 간에 캠페인을 백업
 msgid "Recent updates"
 msgstr "최근 업데이트 사항 안내"
 
-msgid "Learn about recently added features"
-msgstr "앱에 최근 추가된 기능에 대해 배워보기"
-
 msgid ""
 "Using an Arkham Cards account will allow you to backup and sync your campaign data between devices.\n"
 "\n"
@@ -4721,19 +4713,6 @@ msgstr "캠페인 즐기기"
 
 msgid "Did you know campaigns can be shared with friends using this app?"
 msgstr "앱을 사용하여 친구들과 캠페인을 공유하는 법을 알고 있습니까?"
-
-msgid ""
-"This deck contains new cards that the app hasn't seen before.\n"
-"\n"
-"Please go to the 'Settings' tab and choose 'Check ArkhamDB for updates.'\n"
-"\n"
-"When it is finished, you can try to load the deck again."
-msgstr ""
-"이 덱에는 앱에서 이전에 보지 못한 새로운 카드가 포함되어 있습니다.\n"
-"\n"
-"'설정' 탭으로 이동하여 '아컴디비에서 새로운 카드 확인하기' 버튼을 눌러주십시오.\n"
-"\n"
-"이 과정을 완료해야 덱을 다시 불러올 수 있습니다."
 
 msgid "Other investigator cards"
 msgstr "나머지 조사자 전용 카드"
@@ -5838,7 +5817,7 @@ msgid "Simeon Atwood"
 msgstr ""
 
 msgid "William Hemlock"
-msgstr ""
+msgstr "윌리엄 헴록"
 
 msgid "River Hawthorne"
 msgstr ""
@@ -6057,19 +6036,19 @@ msgid "You must select a campaign."
 msgstr "캠페인을 반드시 선택해야 합니다."
 
 msgid "The Drowned City"
-msgstr ""
+msgstr "수몰된 도시"
 
 msgid "Artifacts Earned"
-msgstr ""
+msgstr "입수한 성물"
 
 msgid "Alien Glyphs"
-msgstr ""
+msgstr "외계 상형문자"
 
 msgid "Locations Explored"
 msgstr ""
 
 msgid "Task Progress"
-msgstr ""
+msgstr "과업 진척"
 
 #, javascript-format
 msgid "Remove ${ investigator.card.name }?"
@@ -6265,19 +6244,19 @@ msgid "View on arkham.build"
 msgstr ""
 
 msgid "Brethren of Ash"
-msgstr ""
+msgstr "잿불 결사단"
 
 msgid "Spreading Flames"
-msgstr ""
+msgstr "번지는 불길"
 
 msgid "Smoke and Mirrors"
-msgstr ""
+msgstr "연기 속 눈가림"
 
 msgid "Queen of Ash"
-msgstr ""
+msgstr "잿불의 여왕"
 
 msgid "Core (2026)"
-msgstr ""
+msgstr "기본판 (2026)"
 
 msgid "Investigator Decks"
 msgstr ""
@@ -6288,12 +6267,6 @@ msgstr ""
 msgid "Investigator decks"
 msgstr ""
 
-msgid "Recent releases"
-msgstr ""
-
-msgid "None released yet"
-msgstr ""
-
 msgid "Chapter 1"
 msgstr ""
 
@@ -6301,6 +6274,169 @@ msgid "Chapter 2"
 msgstr ""
 
 msgid "This draft uses the deck's selected card pool."
+msgstr ""
+
+msgid "Fan-Made"
+msgstr ""
+
+msgid "Blood"
+msgstr ""
+
+msgid "Too many off-class cards for Collector"
+msgstr ""
+
+msgid "Sign in with Patreon?"
+msgstr ""
+
+msgid "Audio narration is available to patrons of ArkhamCards or Mythos Busters on Patreon."
+msgstr ""
+
+msgid "Hide collector cards"
+msgstr ""
+
+msgid "Children of Blood"
+msgstr ""
+
+msgid "River of Blood"
+msgstr ""
+
+msgid "New Horizons"
+msgstr ""
+
+msgid "Friends in Low Places"
+msgstr ""
+
+msgid "Blood Money"
+msgstr ""
+
+msgid "Small Campaign Expansions"
+msgstr ""
+
+msgid "Use all cards from Chapter 1 products"
+msgstr ""
+
+msgid "Use all cards from Chapter 2 products"
+msgstr ""
+
+msgid "Revised Core Set"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+msgid "Circus Ex Mortis"
+msgstr ""
+
+msgid "Custom Content"
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade from arkham.build, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid "Deck Services"
+msgstr ""
+
+msgid "You will need to sign in again to sync decks with arkham.build."
+msgstr ""
+
+msgid "arkham.build"
+msgstr ""
+
+msgid "Hide arkham.build decks"
+msgstr ""
+
+msgid ""
+"Your arkham.build login has expired.\n"
+"\n"
+"You will need to login again on the Settings tab before you can save changes to this deck."
+msgstr ""
+
+msgid ""
+"We are having trouble saving to arkham.build.\n"
+"\n"
+"If the problem persists, please try to reauthorize."
+msgstr ""
+
+msgid "Create on arkham.build"
+msgstr ""
+
+msgid "Sign in to arkham.build"
+msgstr ""
+
+msgid "Create and sync decks online"
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you seem to be logged into a different arkham.build account? If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you are not currently logged in. If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid ""
+"It looks like you deleted this deck from arkham.build.\n"
+"\n"
+"If it was part of a campaign you can add the same investigator back to restore your campaign data."
+msgstr ""
+
+msgid "Please save any local edits to this deck before sharing to arkham.build"
+msgstr ""
+
+msgid ""
+"This deck contains next/previous versions with upgrades, so we cannot upload it to arkham.build at this time.\n"
+"\n"
+"If you would like to upload it, you can use Clone to upload a clone of the current deck."
+msgstr ""
+
+msgid ""
+"arkham.build is a deck building site where you can manage and share decks with others, including decks with fan-made content.\n"
+"\n"
+"Sign in to access your decks or share decks you have created with others."
+msgstr ""
+
+msgid "Upload to arkham.build"
+msgstr ""
+
+msgid ""
+"You can upload your deck to arkham.build to share with others.\n"
+"\n"
+"After doing this you will need network access to make changes to the deck."
+msgstr ""
+
+#, javascript-format
+msgid "Deck #${ publicDeckId }"
+msgstr ""
+
+msgid ""
+"This deck contains new cards that the app hasn't seen before.\n"
+"\n"
+"Please go to the 'Settings' tab and choose 'Check for card updates.'\n"
+"\n"
+"When it is finished, you can try to load the deck again."
+msgstr ""
+
+msgid "Destinies"
+msgstr ""
+
+msgid "Vices"
+msgstr ""
+
+msgid ""
+"Are you sure you want to remove this deck from the campaign?\n"
+"\n"
+"The deck will remain on arkham.build."
 msgstr ""
 
 msgctxt "investigator"
@@ -7513,7 +7649,7 @@ msgstr "신발(못 신는다) - Footwear, but not really"
 
 msgctxt "trait"
 msgid "Hardship"
-msgstr ""
+msgstr "곤경 - Hardship"
 
 msgctxt "trait"
 msgid "Haunted"
@@ -7869,7 +8005,7 @@ msgstr "방 - Room"
 
 msgctxt "trait"
 msgid "Scion"
-msgstr ""
+msgstr "자손 - Scion"
 
 msgctxt "trait"
 msgid "Station"
@@ -7893,7 +8029,7 @@ msgstr ""
 
 msgctxt "trait"
 msgid "Artifact"
-msgstr ""
+msgstr "성물 - Artifact"
 
 msgctxt "trait"
 msgid "Brand"
@@ -7917,7 +8053,7 @@ msgstr ""
 
 msgctxt "trait"
 msgid "Glyph"
-msgstr ""
+msgstr "상형문자 - Glyph"
 
 msgctxt "trait"
 msgid "Headgear"
@@ -7941,7 +8077,7 @@ msgstr ""
 
 msgctxt "trait"
 msgid "R'lyeh"
-msgstr ""
+msgstr "르리에 - R'lyeh"
 
 msgctxt "trait"
 msgid "Rome"
@@ -7953,11 +8089,11 @@ msgstr ""
 
 msgctxt "trait"
 msgid "Star Spawn"
-msgstr ""
+msgstr "별의 자손 - Star Spawn"
 
 msgctxt "trait"
 msgid "Stowaway"
-msgstr ""
+msgstr "밀항자 - Stowaway"
 
 msgctxt "trait"
 msgid "Student"

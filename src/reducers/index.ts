@@ -17,6 +17,8 @@ import deckEdits from './deckEdits';
 import packs from './packs';
 import settings from './settings';
 import dissonantVoices from './dissonantVoices';
+import patreon from './patreon';
+import arkhamBuild from './arkhamBuild';
 import { CardFilterData, FilterState } from '@lib/filters';
 import { getSystemLanguage } from '@lib/i18n';
 import {
@@ -51,9 +53,13 @@ import {
   FIXED_CHAOS_BAG_CAMPAIGN_ID,
   ChecklistSlots,
   CardPoolMode,
+  isArkhamBuildDeck,
+  isArkhamDbDeckId,
+  arkhamBuildArkhamDbUuid,
+  campaignDeckId,
 } from '@actions/types';
 import Card, { CardsMap } from '@data/types/Card';
-import { ChaosBag, POOL_CURRENT_PACKS, POOL_INVESTIGATOR_CH2_CYCLE, reprintPackToPack, SPECIAL_PACKS } from '@app_constants';
+import { chapterCardPool, ChaosBag, POOL_CORE_CH2_CYCLE, POOL_CURRENT_PACKS, POOL_INVESTIGATOR_CH2_CYCLE, reprintPackToPack, SPECIAL_PACKS } from '@app_constants';
 import MiniCampaignT from '@data/interfaces/MiniCampaignT';
 import { LatestDeckRedux, MiniCampaignRedux, MiniDeckRedux, MiniLinkedCampaignRedux } from '@data/local/types';
 import SingleCampaignT from '@data/interfaces/SingleCampaignT';
@@ -164,6 +170,8 @@ const rootReducer = combineReducers({
   filters: persistReducer(filtersPersistConfig, filters),
   deckEdits,
   dissonantVoices: persistReducer(dissonantVoicesPersistConfig, dissonantVoices),
+  patreon: persistReducer({ key: 'patreon', throttle: Platform.OS === 'android' ? 1000 : undefined, storage: AsyncStorage, blacklist: ['loading', 'error'] }, patreon),
+  arkhamBuild: persistReducer({ key: 'arkhamBuild', throttle: Platform.OS === 'android' ? 1000 : undefined, storage: AsyncStorage, blacklist: ['loading', 'error'] }, arkhamBuild),
   trackedQueries: persistReducer(trackedQueriesPersistConfig, trackedQueries),
   decks: persistReducer(decksPersistConfig, decks),
   legacyGuides: persistReducer(legacyGuidesPersistConfig, legacyGuides),
@@ -375,6 +383,12 @@ export const getAllRealPacks = createSelector(
           name: t`When the World Screamed`,
           position: 15,
         },
+        {
+          code: 'zcx',
+          cycle_code: 'fan',
+          name: t`Circus Ex Mortis`,
+          position: 16,
+        },
       ], (p): Pack => {
         return {
           id: p.code,
@@ -536,7 +550,9 @@ export const getDeckToCampaignMap = createSelector(
         forEach(campaign.deckIds || [], deckId => {
           let deck = getDeck(decks, deckId);
           while (deck) {
-            result[getDeckId(deck).uuid] = campaign;
+            const id = getDeckId(deck);
+            result[id.uuid] = campaign;
+            result[campaignDeckId(id).uuid] = campaign;
             if (deck.nextDeckId) {
               deck = getDeck(decks, deck.nextDeckId);
             } else {
@@ -551,6 +567,11 @@ export const getDeckToCampaignMap = createSelector(
 
 export const hasDissonantVoices = createSelector(
   (state: AppState) => state.dissonantVoices.status,
+  (status): boolean => status === true
+);
+
+export const hasPatreon = createSelector(
+  (state: AppState) => state.patreon.status,
   (status): boolean => status === true
 );
 
@@ -679,7 +700,11 @@ export const getMyDecksState: (state: AppState) => MyDecksState = createSelector
   getDeckToCampaignMap,
   (allDecks, dateUpdated, refreshing, error, deckToCampaign) => {
     const myDecks = map(reverse(sortBy(filter(values(allDecks), deck => {
-      return !!deck && !deck.nextDeckId;
+      if (!deck || deck.nextDeckId) {
+        return false;
+      }
+      // An ArkhamDB deck that arkham.build also serves is only shown as the arkham.build deck.
+      return !(!deck.local && !isArkhamBuildDeck(deck) && allDecks[arkhamBuildArkhamDbUuid(deck.id)]);
     }), deck => deck.date_update)), deck => {
       const id = getDeckId(deck);
       return new MiniDeckRedux(deck, deckToCampaign[id.uuid] || undefined);
@@ -701,6 +726,13 @@ export const getEffectiveDeckId = (state: AppState, id: DeckId): DeckId => {
 };
 
 export function getDeck(all: DecksMap, id: DeckId): Deck | undefined {
+  if (isArkhamDbDeckId(id)) {
+    // Prefer the copy of an ArkhamDB deck that arkham.build serves, when we have one.
+    const arkhamBuildCopy = all[arkhamBuildArkhamDbUuid(id.id)];
+    if (arkhamBuildCopy) {
+      return arkhamBuildCopy;
+    }
+  }
   if (id.uuid in all) {
     return all[id.uuid] || undefined;
   }
@@ -818,10 +850,20 @@ export const makeCardPoolSelector = (): (state: AppState) => { cardPoolMode: Car
           return {
             cardPoolMode,
             cardPoolPacks: [
-              'core_2026',
+              POOL_CORE_CH2_CYCLE,
               ...POOL_CURRENT_PACKS,
               POOL_INVESTIGATOR_CH2_CYCLE,
             ],
+          };
+        case 'chapter1':
+          return {
+            cardPoolMode,
+            cardPoolPacks: chapterCardPool(1),
+          };
+        case 'chapter2':
+          return {
+            cardPoolMode,
+            cardPoolPacks: chapterCardPool(2),
           };
         case 'legacy':
           return {
@@ -1025,7 +1067,7 @@ export const makeCampaignChaosBagSelector = () =>
 
 export function getDeckUploadedCampaigns(state: AppState, id: DeckId): UploadedDeck | undefined {
   const uploaded = state.decks.syncedDecks || {};
-  return uploaded[id.uuid];
+  return uploaded[campaignDeckId(id).uuid];
 }
 
 const getTrackedQueriesIds = (state: AppState) => state.trackedQueries.ids;
@@ -1046,7 +1088,7 @@ export const getArkhamDbDecks = createSelector(
   (decks: DecksMap, refreshing: boolean, error: string | null): [ArkhamDbDeck[], boolean] => {
     const allDecks: ArkhamDbDeck[] = [];
     forEach(decks, deck => {
-      if (!deck.local) {
+      if (!deck.local && !isArkhamBuildDeck(deck)) {
         allDecks.push(deck);
       }
     });

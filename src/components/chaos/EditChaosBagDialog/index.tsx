@@ -17,12 +17,13 @@ import {
   CHAOS_TOKEN_ORDER,
   ChaosBag,
   ChaosTokenType,
+  CAMPAIGN_SPECIFIC_TOKENS,
 } from '@app_constants';
 import COLORS from '@styles/colors';
 import StyleContext from '@styles/StyleContext';
 import { useBackButton, useComponentVisible } from '@components/core/hooks';
 import { useAlertDialog, useDialog } from '@components/deck/dialogs';
-import { CampaignCycleCode, CampaignDifficulty, CUSTOM, EOE } from '@actions/types';
+import { CampaignCycleCode, CampaignDifficulty, CUSTOM } from '@actions/types';
 import space, { s, xs } from '@styles/space';
 import PlusMinusButtons from '@components/core/PlusMinusButtons';
 import ChaosToken, { EXTRA_TINY_TOKEN_SIZE } from '@components/chaos/ChaosToken';
@@ -293,10 +294,13 @@ function EditChaosBagDialog() {
     mutateChaosBag({ id, mutate });
   }, [mutateChaosBag]);
   const chaosTokens: ChaosTokenType[] = useMemo(() => {
-    if (cycleCode === EOE || cycleCode === CUSTOM) {
+    if (cycleCode === CUSTOM) {
       return CHAOS_TOKENS;
     }
-    return filter(CHAOS_TOKENS, x => x !== 'frost');
+    return filter(CHAOS_TOKENS, x => {
+      const specificCampaign = CAMPAIGN_SPECIFIC_TOKENS[x];
+      return !specificCampaign || specificCampaign === cycleCode
+    });
   }, [cycleCode]);
   return (
     <>

@@ -45,7 +45,7 @@ export default function DeckPickerStyleButton({
   editIcon = 'edit',
   theme = 'light',
 }: Props) {
-  const { colors, fontScale, typography } = useContext(StyleContext);
+  const { colors, typography } = useContext(StyleContext);
   const iconNode = useMemo(() => {
     if (!icon) {
       return null;
@@ -96,7 +96,7 @@ export default function DeckPickerStyleButton({
                 </Text>
               ) : valueLabel }
               { !!valueLabelDescription && (
-                <Text style={[typography.small, { color: colors.M, lineHeight: 16 * fontScale }]}>
+                <Text style={[typography.small, { color: colors.M }]}>
                   { noLabelDivider ? `  ${valueLabelDescription}` : ` · ${valueLabelDescription}` }
                 </Text>
               ) }

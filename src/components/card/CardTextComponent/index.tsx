@@ -76,6 +76,8 @@ const ALL_ICONS = new Set([
   'curse',
   'bless',
   'frost',
+  'blood',
+  'moon',
   'seal_a',
   'seal_b',
   'seal_c',
@@ -165,15 +167,14 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
   }, [onLinkPress, context]);
 
   // Helper to calculate scaled font sizes
-  const scaledSize = useCallback((baseFontSize: number, baseLineHeight?: number) => ({
+  const scaledSize = useCallback((baseFontSize: number) => ({
     fontSize: baseFontSize * context.fontScale * sizeScale,
-    lineHeight: (baseLineHeight || baseFontSize * 1.25) * context.fontScale * sizeScale,
   }), [context.fontScale, sizeScale]);
 
   // Helper to create platform-specific text styles
   const createTextStyle = useCallback((styleType: 'regular' | 'bold' | 'italic' | 'bolditalic', extraStyle?: any) => {
     const baseStyle = {
-      ...scaledSize(16, 20),
+      ...scaledSize(16),
       color: context.colors.darkText,
       ...extraStyle,
     };
@@ -215,7 +216,6 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
           fontFamily: usePingFang ? 'PingFangTC' : 'Alegreya',
           fontWeight: '700',
           fontSize: 16 * context.fontScale * sizeScale,
-          lineHeight: 20 * context.fontScale * sizeScale,
           color: context.colors.darkText,
         }}>
           [{iconName}]
@@ -231,7 +231,6 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
         <Text style={{
           fontFamily: 'arkhamslim',
           fontSize: iconSize,
-          lineHeight: iconSize * 1.2,
           color: context.colors.darkText,
         }}>
           {String.fromCharCode(glyphCode)}
@@ -317,15 +316,15 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
 
     // Font variant tags
     smallcaps: { type: 'text', style: () => createTextStyle('bold', { fontFamily: 'Alegreya SC', textTransform: 'uppercase' }) },
-    minicaps: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'Alegreya SC' : 'AlegreyaSC-Medium', fontWeight: Platform.OS === 'ios' ? '700' : '500', fontStyle: 'normal' as const, fontVariant: ['small-caps'] as any, ...scaledSize(16, 20), color: context.colors.darkText }) },
+    minicaps: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'Alegreya SC' : 'AlegreyaSC-Medium', fontWeight: Platform.OS === 'ios' ? '700' : '500', fontStyle: 'normal' as const, fontVariant: ['small-caps'] as any, ...scaledSize(16), color: context.colors.darkText }) },
 
     // Special font tags
     cite: { type: 'text', style: () => ({ ...context.typography.tiny, ...context.typography.regular, fontFamily: 'Alegreya' }) },
-    typewriter: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'TT2020 Style E' : 'TT2020StyleE-Regular', ...scaledSize(16, 20), color: context.colors.darkText }) },
-    fancy: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18, 24), color: context.colors.darkText }) },
-    fancy_u: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18, 24), textDecorationLine: 'underline' as const, color: context.colors.darkText }) },
-    innsmouth: { type: 'text', style: () => ({ fontFamily: 'AboutDead', fontStyle: 'normal' as const, fontWeight: '600' as const, ...scaledSize(24, 28), color: context.colors.darkText }) },
-    game: { type: 'text', style: () => ({ fontFamily: context.gameFont, fontStyle: 'normal' as const, ...scaledSize(24, Platform.OS === 'ios' ? 28 : 32), color: context.colors.darkText }) },
+    typewriter: { type: 'text', style: () => ({ fontFamily: Platform.OS === 'ios' ? 'TT2020 Style E' : 'TT2020StyleE-Regular', ...scaledSize(16), color: context.colors.darkText }) },
+    fancy: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18), color: context.colors.darkText }) },
+    fancy_u: { type: 'text', style: () => ({ fontFamily: 'Caveat', ...scaledSize(18), textDecorationLine: 'underline' as const, color: context.colors.darkText }) },
+    innsmouth: { type: 'text', style: () => ({ fontFamily: 'AboutDead', fontStyle: 'normal' as const, fontWeight: '600' as const, ...scaledSize(24), color: context.colors.darkText }) },
+    game: { type: 'text', style: () => ({ fontFamily: context.gameFont, fontStyle: 'normal' as const, ...scaledSize(24), color: context.colors.darkText }) },
     trait: { type: 'text', style: () => createTextStyle('bolditalic') },
 
     // Layout tags
@@ -443,7 +442,6 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
   const baseTextStyle = useMemo(() => ({
     fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
     fontSize: 16 * context.fontScale * sizeScale,
-    lineHeight: 20 * context.fontScale * sizeScale,
     color: context.colors.darkText,
     ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
   }), [usePingFang, context, sizeScale, flavorText]);
@@ -726,19 +724,16 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
 
   const markdownStyles = useMemo(() => {
     const baseFontSize = 16 * context.fontScale * sizeScale;
-    const baseLineHeight = 20 * context.fontScale * sizeScale;
 
     return StyleSheet.create({
       body: {
         color: context.colors.darkText,
         fontSize: baseFontSize,
-        lineHeight: baseLineHeight,
         textAlign: textAlignment || 'left',
       },
       paragraph: {
         fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
         fontSize: baseFontSize,
-        lineHeight: baseLineHeight,
         marginTop: 4,
         marginBottom: 4,
         color: context.colors.darkText,
@@ -752,7 +747,6 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
       text: {
         fontFamily: usePingFang ? 'PingFangTC' : Platform.OS === 'android' ? (flavorText ? 'Alegreya-Italic' : 'Alegreya-Regular') : 'Alegreya',
         fontSize: baseFontSize,
-        lineHeight: baseLineHeight,
         color: context.colors.darkText,
         textAlign: textAlignment || 'left',
         ...(flavorText && Platform.OS !== 'android' && { fontStyle: 'italic' as const }),
@@ -774,27 +768,22 @@ export default function CardTextComponent({ text, onLinkPress, sizeScale = 1, no
       heading2: {
         ...context.typography.gameFont,
         fontSize: 22,
-        lineHeight: 24,
       },
       heading3: {
         ...context.typography.gameFont,
         fontSize: 20,
-        lineHeight: 22,
       },
       heading4: {
         ...context.typography.gameFont,
         fontSize: 18,
-        lineHeight: 20,
       },
       heading5: {
         ...context.typography.gameFont,
         fontSize: 16,
-        lineHeight: 18,
       },
       heading6: {
         ...context.typography.gameFont,
         fontSize: 14,
-        lineHeight: 16,
       },
       hr: {
         backgroundColor: 'transparent',

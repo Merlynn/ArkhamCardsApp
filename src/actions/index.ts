@@ -16,7 +16,19 @@ import {
   DISSONANT_VOICES_LOGIN,
   DISSONANT_VOICES_LOGIN_ERROR,
   DISSONANT_VOICES_LOGOUT,
+  PATREON_LOGIN_STARTED,
+  PATREON_LOGIN,
+  PATREON_LOGIN_ERROR,
+  PATREON_LOGOUT,
+  ARKHAM_BUILD_LOGIN_STARTED,
+  ARKHAM_BUILD_LOGIN,
+  ARKHAM_BUILD_LOGIN_ERROR,
+  ARKHAM_BUILD_LOGOUT,
+  ARKHAM_BUILD_SET_USER,
+  SET_ARKHAM_BUILD_DECKS,
+  isArkhamBuildArkhamDbDeck,
   ArkhamDbDeck,
+  ArkhamBuildDeck,
   SET_PACK_DRAFT,
   SYNC_IN_COLLECTION,
   SYNC_PACK_SPOILER,
@@ -25,8 +37,12 @@ import {
 } from './types';
 import { AppState, getAllPacks, getArkhamDbDecks } from '@reducers';
 
-import { getAccessToken, signInFlow, signOutFlow } from '@lib/auth';
+import { getAccessToken, signInFlow, signOutFlow, completeSignInFromRedirect } from '@lib/auth';
 import * as dissonantVoices from '@lib/dissonantVoices';
+import * as patreon from '@lib/patreon';
+import * as arkhamBuildAuth from '@lib/arkhamBuildAuth';
+import { fetchDecks as fetchArkhamBuildDecks, getProfile as getArkhamBuildProfile } from '@lib/arkhamBuildApi';
+import { addFanMadeContent, flushFanMadeContent } from '@data/fanMadeContent';
 import { decks } from '@lib/authApi';
 
 export function login(): ThunkAction<void, AppState, unknown, Action<string>> {
@@ -50,14 +66,61 @@ export function login(): ThunkAction<void, AppState, unknown, Action<string>> {
   };
 }
 
+/**
+ * Complete an ArkhamDB login from a cold-start OAuth redirect. Dispatched by the
+ * app-level deep-link handler when the app was killed while the browser was open,
+ * so the original `login()` promise no longer exists to finish the flow.
+ */
+export function completeArkhamDbLoginFromRedirect(
+  url: string
+): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    dispatch({ type: ARKHAMDB_LOGIN_STARTED });
+    completeSignInFromRedirect(url).then((response) => {
+      if (response.success) {
+        dispatch({ type: ARKHAMDB_LOGIN });
+        dispatch(refreshMyDecks(false));
+      } else {
+        dispatch({ type: ARKHAMDB_LOGIN_ERROR, error: response.error });
+      }
+    });
+  };
+}
+
+/**
+ * Complete a Patreon login from a cold-start OAuth redirect. See
+ * `completeArkhamDbLoginFromRedirect`.
+ */
+export function completePatreonLoginFromRedirect(
+  url: string
+): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    dispatch({ type: PATREON_LOGIN_STARTED });
+    patreon.completeSignInFromRedirect(url).then((response) => {
+      if (response.success) {
+        dispatch({ type: PATREON_LOGIN });
+      } else {
+        dispatch({ type: PATREON_LOGIN_ERROR, error: response.error ?? 'Unknown error' });
+      }
+    });
+  };
+}
+
 export function logout(): ThunkAction<void, AppState, unknown, Action<string>> {
-  return (dispatch) => {
+  return (dispatch, getState) => {
     dispatch({
       type: ARKHAMDB_LOGIN_STARTED,
     });
     signOutFlow().then(() => {
+      const arkhamBuildArkhamDbIds: number[] = [];
+      forEach(getState().decks.all, deck => {
+        if (deck && isArkhamBuildArkhamDbDeck(deck)) {
+          arkhamBuildArkhamDbIds.push(parseInt(deck.arkhambuild_id, 10));
+        }
+      });
       dispatch({
         type: ARKHAMDB_LOGOUT,
+        arkhamBuildArkhamDbIds,
       });
     });
   };
@@ -105,6 +168,11 @@ export function dissonantVoicesLogin(): ThunkAction<
           error: response.error,
         });
       }
+    }, (error) => {
+      dispatch({
+        type: DISSONANT_VOICES_LOGIN_ERROR,
+        error: error?.message || error || '',
+      });
     });
   };
 }
@@ -134,6 +202,9 @@ export function dissonantVoicesVerifyLogin(): ThunkAction<
   Action<string>
   > {
   return (dispatch) => {
+    dispatch({
+      type: DISSONANT_VOICES_LOGIN_STARTED,
+    });
     dissonantVoices.getAccessToken().then((accessToken) => {
       if (accessToken) {
         dispatch({
@@ -144,7 +215,120 @@ export function dissonantVoicesVerifyLogin(): ThunkAction<
           type: DISSONANT_VOICES_LOGOUT,
         });
       }
+    }, () => {
+      dispatch({
+        type: DISSONANT_VOICES_LOGOUT,
+      });
     });
+  };
+}
+
+export function patreonLogin(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    dispatch({ type: PATREON_LOGIN_STARTED });
+    patreon.signInFlow().then((response) => {
+      if (response.success) {
+        dispatch({ type: PATREON_LOGIN });
+      } else {
+        dispatch({ type: PATREON_LOGIN_ERROR, error: response.error ?? 'Unknown error' });
+      }
+    });
+  };
+}
+
+export function patreonLogout(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch) => {
+    dispatch({ type: PATREON_LOGIN_STARTED });
+    patreon.signOutFlow().then(() => {
+      dispatch({ type: PATREON_LOGOUT });
+    });
+  };
+}
+
+export function patreonVerifyLogin(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch) => {
+    patreon.verifyLogin().then((isPatron) => {
+      dispatch({ type: isPatron ? PATREON_LOGIN : PATREON_LOGOUT });
+    });
+  };
+}
+
+export function arkhamBuildLogin(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    dispatch({ type: ARKHAM_BUILD_LOGIN_STARTED });
+    arkhamBuildAuth.signInFlow().then((response) => {
+      if (response.success) {
+        dispatch({ type: ARKHAM_BUILD_LOGIN });
+        dispatch(refreshMyArkhamBuildDecks());
+      } else {
+        dispatch({ type: ARKHAM_BUILD_LOGIN_ERROR, error: response.error ?? 'Unknown error' });
+      }
+    });
+  };
+}
+
+export function arkhamBuildLogout(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch) => {
+    dispatch({ type: ARKHAM_BUILD_LOGIN_STARTED });
+    arkhamBuildAuth.signOutFlow().then(() => {
+      dispatch({ type: ARKHAM_BUILD_LOGOUT });
+    });
+  };
+}
+
+export function arkhamBuildVerifyLogin(): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch) => {
+    arkhamBuildAuth.getAccessToken().then((accessToken) => {
+      if (accessToken) {
+        dispatch({ type: ARKHAM_BUILD_LOGIN });
+      } else {
+        dispatch({ type: ARKHAM_BUILD_LOGOUT });
+      }
+    }, () => {
+      dispatch({ type: ARKHAM_BUILD_LOGOUT });
+    });
+  };
+}
+
+export function completeArkhamBuildLoginFromRedirect(
+  url: string
+): ThunkAction<void, AppState, unknown, Action<string>> {
+  return (dispatch): void => {
+    dispatch({ type: ARKHAM_BUILD_LOGIN_STARTED });
+    arkhamBuildAuth.completeSignInFromRedirect(url).then((response) => {
+      if (response.success) {
+        dispatch({ type: ARKHAM_BUILD_LOGIN });
+      } else {
+        dispatch({ type: ARKHAM_BUILD_LOGIN_ERROR, error: response.error ?? 'Unknown error' });
+      }
+    });
+  };
+}
+
+export function refreshMyArkhamBuildDecks(): ThunkAction<Promise<ArkhamBuildDeck[]>, AppState, unknown, Action<string>> {
+  return async(dispatch, getState) => {
+    const state = getState();
+    if (!state.arkhamBuild.status) {
+      return [];
+    }
+    try {
+      const profile = await getArkhamBuildProfile();
+      dispatch({ type: ARKHAM_BUILD_SET_USER, user: profile.id });
+      const response = await fetchArkhamBuildDecks(profile.id);
+      // Deck lists need the custom cards (e.g. a fan-made investigator) before the decks show up.
+      forEach(response.decks, deck => addFanMadeContent(deck.fan_made_content));
+      await flushFanMadeContent();
+      dispatch({
+        type: SET_ARKHAM_BUILD_DECKS,
+        decks: response.decks,
+        arkhamDbAvailable: response.arkhamDbAvailable,
+        timestamp: new Date(),
+      });
+      return response.decks;
+    } catch (error) {
+      console.log(`[arkham.build] Error fetching decks: ${error.message || error}`);
+      return [];
+    }
   };
 }
 

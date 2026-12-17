@@ -15,6 +15,8 @@ import BrowseCardsView from '@components/cardlist/BrowseCardsView';
 import MyDecksView from '@components/decklist/MyDecksView';
 import MyCampaignsView from '@components/campaign/MyCampaignsView';
 import SettingsView from '@components/settings/SettingsView';
+import useOAuthRedirectHandler from '@lib/useOAuthRedirectHandler';
+import useFanMadeContentSync from '@data/hooks/useFanMadeContentSync';
 
 // Deck screens
 import DeckDetailView, { DeckDetailViewOptions } from '@components/deck/DeckDetailView';
@@ -160,6 +162,7 @@ function useNavigatorTheme(includeBackTitle = true): {
         fontWeight: '500',
         color: colors.darkText,
       },
+      headerTintColor: colors.darkText,
       headerStyle: {
         backgroundColor: colors.L30,
       },
@@ -1012,6 +1015,11 @@ function AppNavigatorInner({ navigationRef }: {
   const colors = darkMode ? DARK_THEME : LIGHT_THEME;
   const toastConfig = useToastConfig();
   useAppInitialization(navigationRef);
+  // Completes OAuth logins interrupted by the OS killing the app while the
+  // external browser was open (Android memory pressure).
+  useOAuthRedirectHandler();
+  // Fan-made cards come with decks rather than the card sync.
+  useFanMadeContentSync();
   const routeNameRef = useRef<string | undefined>(undefined);
 
   const linking = {

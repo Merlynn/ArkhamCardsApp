@@ -18,6 +18,7 @@ fragment Pack on pack {
   position
   official
   reprint
+  chapter
 }
 fragment Cycle on cycle {
   code
@@ -86,6 +87,8 @@ fragment SingleCard on all_card {
   restrictions
   imageurl
   backimageurl
+  thumbnail_url
+  uuid
   faction2_code
   faction3_code
   xp
@@ -158,6 +161,7 @@ fragment IdDeck on campaign_deck {
   id
   owner_id
   arkhamdb_id
+  arkhambuild_id
   local_uuid
   campaign_id
 }
@@ -182,6 +186,7 @@ fragment MiniDeck on campaign_deck {
 fragment BasicDeck on campaign_deck {
   ...MiniDeck
   arkhamdb_user
+  arkhambuild_user
   content
   content_hash
 }

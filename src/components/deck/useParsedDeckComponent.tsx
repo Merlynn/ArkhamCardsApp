@@ -803,18 +803,22 @@ export default function useParsedDeckComponent({
         card.code,
         card,
         colors,
-        { showSpoilers: true, deckId, deckInvestigatorId: investigator?.main.code, initialCustomizations: customizations, tabooSetId },
+        { showSpoilers: true, deckId, deckInvestigatorId: investigator?.main.code, initialCustomizations: customizations, tabooSetId, investigator: investigator?.front },
       );
       return;
     }
-    const index = parseInt(id, 10);
+    const targetIndex = parseInt(id, 10);
     const visibleCards: Card[] = [];
     const controls: ('deck' | 'side' | 'extra' | 'special' | 'ignore' | 'attachment' | 'bonded')[] = [];
+    let index = 0;
     forEach(data, deckSection => {
       forEach(deckSection.sections, section => {
         forEach(section.cards, item => {
           const card = cards[item.id];
           if (card) {
+            if (item.index === targetIndex) {
+              index = visibleCards.length;
+            }
             visibleCards.push(card);
             controls.push(item.mode || 'deck');
           }

@@ -3,6 +3,7 @@ import Animated, { interpolateColor, useAnimatedProps, useSharedValue, withRepea
 import ArkhamIcon from './ArkhamIcon';
 import AgesIcon from './AgesIcon';
 import AppIcon from './AppIcon';
+import BloodIcon from './BloodIcon';
 import CarcosaIcon from './CarcosaIcon';
 import CyclopeanIcon from './CyclopeanIcon';
 import CircleIcon from './CircleIcon';
@@ -59,6 +60,9 @@ export default class EncounterIcon extends React.PureComponent<Props> {
   }
   ozIcon(name: string, size: number, color: string) {
     return (<OzIcon name={name} size={size} color={color} />);
+  }
+  bloodIcon(name: string, size: number, color: string) {
+    return (<BloodIcon name={name} size={size} color={color} />);
   }
   circusExMortisIcon(name: string, size: number, color: string) {
     return (<CircusExMortisIcon name={name} size={size} color={color} />);
@@ -175,7 +179,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'miskatonic_university':
       case 'people_of_arkham':
       case 'reeking_decay':
-      case 'sewers':
+      case 'arkham_sewers':
       case 'torment':
       case 'whippoorwills_ch2':
         return this.core2026Icon(encounter_code, size, color);
@@ -340,6 +344,10 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'tmg':
       case 'the_midwinter_gala':
         return this.standaloneIcon('gala', size, color);
+      case 'ttn':
+      case 'traces_to_nowhere':
+      case 'dimensional_madness':
+        return this.standaloneIcon(encounter_code, size, color);
       case 'iotv':
       case 'tdor':
       case 'tdg':
@@ -376,6 +384,15 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'enc':
       case 'enthralling_encore':
         return this.standaloneIcon('enthralling_encore', size, color);
+      case 'ztg':
+      case 'the_turning_gear':
+      case 'ztg_turning_gear':
+        return this.standaloneIcon('the_turning_gear', size, color);
+      case 'ztg_flood':
+      case 'ztg_military_maneuvers':
+      case 'ztg_red_guard':
+      case 'ztg_unbound_dimensions':
+        return this.standaloneIcon(encounter_code, size, color);
       case 'parallel':
       case 'otr':
       case 'on_the_road_again':
@@ -405,10 +422,12 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'machinations_epic_multiplayer':
       case 'blob_epic_multiplayer':
       case 'epic_multiplayer':
+      case 'ztg_epic':
         return this.standaloneIcon('epic_multiplayer', size, color);
       case 'single_group':
       case 'blob_single_group':
       case 'machinations_single_group':
+      case 'ztg_single_group':
         return this.standaloneIcon('single_group', size, color);
       case 'gob':
         return this.standaloneIcon('guardians', size, color);
@@ -733,10 +752,13 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'the_boogeyman':
       case 'interstellar_predators':
       case 'hasturs_gaze':
+      case 'zdms':
         return this.darkMatterIcon(encounter_code, size, color);
       case 'dark_matter':
       case 'zdm':
         return this.darkMatterIcon('the_tatterdemalion', size, color);
+      case 'zsci':
+        return this.darkMatterIcon('zdms_kate_winthrop', size, color);
       case 'zez':
       case 'the_symphony_of_erich_zann':
       case 'the_symphony_of_erich_zahn':
@@ -1169,6 +1191,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
       case 'zoz_gillikin': return this.ozIcon('gillikin_country', size, color);
       case 'zoz':
       case 'the_colour_out_of_oz':
+      case 'zoz_prologue':
         return this.ozIcon('zoz', size, color);
       case 'zau_night_of_fire':
       case 'a_night_of_fire':
@@ -1207,6 +1230,7 @@ export default class EncounterIcon extends React.PureComponent<Props> {
         return this.arkhamIcon('tablet', size, color);
       case 'zcx':
       case 'zcem':
+      case 'zcxc':
         return this.circusExMortisIcon('zcx_circus_ex_mortis',size, color);
       case 'zcx_one_night_only':
       case 'zcx_primrose_path':
@@ -1233,6 +1257,26 @@ export default class EncounterIcon extends React.PureComponent<Props> {
         return this.standaloneIcon('onigawa', size, color);
       case 'zdh':
         return this.standaloneIcon('darkham', size, color);
+      case 'cob':
+      case 'river_of_blood':
+      case 'new_horizons':
+      case 'blood_money':
+      case 'afflicted':
+      case 'agents_of_zburamoarte':
+      case 'blood_blight':
+      case 'blood_moon':
+      case 'bloodthirst':
+      case 'children_of_blood':
+      case 'friends_in_low_places':
+      case 'hunted':
+      case 'infected':
+      case 'misinformation':
+      case 'mongrels':
+      case 'preyed_upon':
+      case 'sanguine_secrets':
+      case 'stalked':
+      case 'vermin':
+        return this.bloodIcon(encounter_code, size, color);
       case 'rcore':
       default:
         return this.coreIcon('core', size, color);

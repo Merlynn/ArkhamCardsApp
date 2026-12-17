@@ -5,14 +5,14 @@ msgstr ""
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: zh-cn\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "mime-version: 1.0\n"
 "x-generator: Poedit 3.0.1\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
 msgid "Guardian"
 msgstr "守卫者"
@@ -36,7 +36,7 @@ msgid "Weakness"
 msgstr "弱点"
 
 msgid "Mythos"
-msgstr "神秘"
+msgstr "神话"
 
 msgid "Unknown"
 msgstr "未知"
@@ -82,7 +82,7 @@ msgid "Edit Collection"
 msgstr "编辑收藏"
 
 msgid "Search decks"
-msgstr "搜寻牌组"
+msgstr "搜索牌组"
 
 #, javascript-format
 msgid "No matching decks for \"${ searchTerm }\"."
@@ -95,35 +95,35 @@ msgstr[0] "已完成${ scenarioCount }场冒险"
 
 #, javascript-format
 msgid "${ xp } available experience"
-msgstr "可用${ xp }点经验值"
+msgstr "${ xp }点可用经验值"
 
 #, javascript-format
 msgid "${ parsedDeck.experience } experience required"
 msgstr "需要${ parsedDeck.experience }点经验值"
 
 msgid "Not enough cards."
-msgstr "卡牌张数不足。"
+msgstr "卡牌数量不足。"
 
 msgid "Too many cards."
-msgstr "卡牌张数太多。"
+msgstr "卡牌数量过多。"
 
 msgid "Too many copies of a card with the same name."
-msgstr "太多同名卡牌。"
+msgstr "同名卡牌数量过多。"
 
 msgid "Contains forbidden cards (cards not permitted by Faction)"
-msgstr "含有禁止卡牌(角色职阶不允许使用)"
+msgstr "包含被禁止的卡牌(角色职阶不允许使用的卡牌)"
 
 msgid "Contains too many limited cards."
-msgstr "含有太多限制卡牌。"
+msgstr "包含过多限制卡牌。"
 
 msgid "Back"
 msgstr "返回"
 
 msgid "Edit Story Cards"
-msgstr "编辑故事牌"
+msgstr "编辑故事卡牌"
 
 msgid "Draw Basic Weakness"
-msgstr "抽随机弱点"
+msgstr "抽取随机弱点"
 
 msgid "Draw From Collection"
 msgstr "从收藏中抽取"
@@ -135,7 +135,7 @@ msgid "Draw Weaknesses"
 msgstr "抽取弱点"
 
 msgid "Save"
-msgstr "存档"
+msgstr "保存"
 
 msgid "Sort by"
 msgstr "排序"
@@ -147,7 +147,7 @@ msgid "Pack"
 msgstr "扩充包"
 
 msgid "Connect to ArkhamDB"
-msgstr "连接ArkhamDB"
+msgstr "连接到ArkhamDB"
 
 msgid "Decks"
 msgstr "牌组"
@@ -174,22 +174,22 @@ msgid "Available weaknesses"
 msgstr "可用弱点"
 
 msgid "Saving"
-msgstr "储存中"
+msgstr "保存中"
 
 msgid "Draw a Different Weakness"
-msgstr "抽另一张弱点卡"
+msgstr "抽取一个不同的弱点"
 
 msgid "Draw Another"
-msgstr "再抽一张"
+msgstr "再抽取一个"
 
 msgid "Traits"
-msgstr "属性"
+msgstr "特性"
 
 msgid "All weaknesses have been drawn."
 msgstr "所有弱点卡都被抽完了。"
 
 msgid "Save to Deck"
-msgstr "加入牌组"
+msgstr "保存至牌组"
 
 msgid "Restore campaign data?"
 msgstr "是否恢复剧本数据？"
@@ -225,7 +225,7 @@ msgid "Reconnect Account"
 msgstr "重新连接帐户"
 
 msgid "Sign in to ArkhamDB"
-msgstr "登入ArkhamDB"
+msgstr "登录ArkhamDB"
 
 msgid "Edit Spoilers"
 msgstr "编辑剧透设定"
@@ -243,7 +243,7 @@ msgid "Updating cards"
 msgstr "卡牌资料更新中"
 
 msgid "Error: Check for Cards Again"
-msgstr "错误: 再次重试"
+msgstr "错误：请重新检查卡牌"
 
 msgid "Card Collection"
 msgstr "卡牌收藏"
@@ -409,17 +409,17 @@ msgstr "插画家"
 
 #, javascript-format
 msgid "Search ${ title }"
-msgstr "搜寻${ title }"
+msgstr "搜索${ title }"
 
 #, javascript-format
 msgid "Select ${ title }"
 msgstr "选择${ title }"
 
 msgid "Note: This entry is crossed out"
-msgstr "注意: 这个项目被划掉了"
+msgstr "注意：此条目已被划掉"
 
 msgid "Uncross Out"
-msgstr "复原"
+msgstr "取消划掉"
 
 msgid "Cross Out"
 msgstr "划掉"
@@ -434,7 +434,7 @@ msgid "Ask me later"
 msgstr "稍后询问"
 
 msgid "Add Campaign Log Section"
-msgstr "新增冒险日志栏位"
+msgstr "新增剧本日志栏位"
 
 msgid "Section Name"
 msgstr "栏位名称"
@@ -710,7 +710,7 @@ msgid "The Path to Carcosa"
 msgstr "卡尔克萨之路"
 
 msgid "Campaign Notes"
-msgstr "冒险日志"
+msgstr "剧本日志"
 
 msgid "Cultists We Interrogated"
 msgstr "我们盘问过的异教徒"
@@ -775,7 +775,7 @@ msgid "Select Campaign"
 msgstr "选择剧本"
 
 msgid "Campaign"
-msgstr "剧本模式"
+msgstr "剧本"
 
 msgid "New Campaign"
 msgstr "新的剧本"
@@ -796,14 +796,14 @@ msgstr "本牌组包含此基础弱点"
 
 #. eslint-disable prefer-template 
 msgid "Do you want to remove them from the campaign’s Basic Weakness set?"
-msgstr "是否将这些弱点卡从本剧本模式之基础弱点牌库中移除？"
+msgstr "是否将这些弱点卡从本剧本的基础弱点牌库中移除？"
 
 #. eslint-disable prefer-template 
 msgid "Do you want to remove it from the campaign’s Basic Weakness set?"
-msgstr "是否将此弱点卡从本剧本模式之基础弱点牌库中移除？"
+msgstr "是否将此弱点卡从本剧本的基础弱点牌库中移除？"
 
 msgid "Not Now"
-msgstr "下次再说"
+msgstr "稍后再说"
 
 msgid "Okay"
 msgstr "好"
@@ -813,10 +813,10 @@ msgstr "(必要)"
 
 #, javascript-format
 msgid "My ${ campaign } Campaign"
-msgstr "我的${ campaign }剧本模式"
+msgstr "我的${ campaign }剧本"
 
 msgid "Include all basic weaknesses from these expansions"
-msgstr "使用选取的扩充包之中的所有基础弱点卡"
+msgstr "选取这些扩展包中的所有基础弱点"
 
 msgid "Add Log Section"
 msgstr "新增日志栏位"
@@ -825,7 +825,7 @@ msgid "Difficulty"
 msgstr "难度"
 
 msgid "Create Campaign"
-msgstr "创建剧本模式"
+msgstr "创建剧本"
 
 msgid "Campaigns"
 msgstr "剧本"
@@ -835,26 +835,26 @@ msgid "No matching campaigns for \"${ search }\"."
 msgstr "找不到符合\"${ search }\"的剧本。"
 
 msgid "Search campaigns"
-msgstr "搜寻剧本"
+msgstr "搜索剧本"
 
 msgid "Save changes?"
-msgstr "是否储存？"
+msgstr "是否保存更改？"
 
 msgid "Looks like you have made some changes that have not been saved."
-msgstr "有变更尚未储存。"
+msgstr "有新的更改尚未保存。"
 
 msgid "Save Changes"
-msgstr "储存变更"
+msgstr "保存更改"
 
 msgid "Discard Changes"
-msgstr "放弃变更"
+msgstr "放弃更改"
 
 msgid "Add note"
 msgstr "新增记录"
 
 #, javascript-format
 msgid "${ totalXp } total"
-msgstr "总共${ totalXp }"
+msgstr "总计${ totalXp }"
 
 msgid "Upgrade Deck"
 msgstr "升级牌组"
@@ -879,7 +879,7 @@ msgstr "基础弱点牌库"
 
 #, javascript-format
 msgid "${ counts.assigned } / ${ counts.total } have been drawn."
-msgstr "${ counts.assigned } / ${ counts.total } 已经被抽出。"
+msgstr "${ counts.assigned } / ${ counts.total } 已经被抽取。"
 
 msgid "Delete"
 msgstr "删除"
@@ -953,7 +953,7 @@ msgid "You seem to be offline. Refresh Network?"
 msgstr "无法连上网路。是否重试？"
 
 msgid "Search"
-msgstr "搜寻"
+msgstr "搜索"
 
 #, javascript-format
 msgid "No matching investigators for \"${ searchTerm }\"."
@@ -996,13 +996,13 @@ msgid "Are you sure you want to delete this deck?"
 msgstr "确定要删除牌组吗？"
 
 msgid "Save Local Changes"
-msgstr "储存本地的变更"
+msgstr "保存本地的更改"
 
 msgid "Please save any local edits to this deck before sharing to ArkhamDB"
-msgstr "分享到ArkhamDB之前，请先储存牌组的编辑结果"
+msgstr "分享到ArkhamDB之前，请先保存牌组的编辑结果"
 
 msgid "Unsupported Operation"
-msgstr "不支援的操作"
+msgstr "不支持的操作"
 
 msgid "Upload to ArkhamDB"
 msgstr "上传至ArkhamDB"
@@ -1014,7 +1014,7 @@ msgid "View on ArkhamDB"
 msgstr "在ArkhamDB上检视"
 
 msgid "Save deck changes?"
-msgstr "是否储存牌组？"
+msgstr "是否保存牌组？"
 
 msgid "Edit Special Cards"
 msgstr "编辑特殊卡牌"
@@ -1035,7 +1035,7 @@ msgid "Required"
 msgstr "必要"
 
 msgid "Make a copy of a deck so that you can use it in a different campaign or choose different upgrades."
-msgstr "制作一份牌组复制。可将复制的牌组用于新的剧本模式，或者用于选择不同的升级。"
+msgstr "制作一份牌组复制。可将复制的牌组用于新的剧本，或者用于选择不同的升级。"
 
 msgid "Investigating for clues"
 msgstr "正在调查新线索"
@@ -1072,11 +1072,11 @@ msgid "All Cards"
 msgstr "所有卡牌"
 
 msgid "Search for a card"
-msgstr "搜寻卡牌"
+msgstr "搜索卡牌"
 
 #, javascript-format
 msgid "Clear \"${ searchTerm }\" search"
-msgstr "清除\"${ searchTerm }\"的搜寻"
+msgstr "清除\"${ searchTerm }\"的搜索"
 
 msgid "Apply"
 msgstr "应用"
@@ -1214,7 +1214,7 @@ msgid ""
 msgstr ""
 "ArkhamDB是一个卡牌构建的网站，可以管理牌组以及与其他人分享牌组。\n"
 "\n"
-"登入以存取你的牌组，或者与其他人分享你构建的牌组。"
+"登录以存取你的牌组，或者与其他人分享你构建的牌组。"
 
 msgid ""
 "We are having trouble talking to ArkhamDB.\n"
@@ -1230,16 +1230,16 @@ msgid ""
 "\n"
 "Please adjust the trait filter."
 msgstr ""
-"在可用的基础弱点牌库之中没有符合所选属性的弱点。\n"
+"在可用的基础弱点牌库之中没有符合所选特性的弱点。\n"
 "\n"
-"请调整属性筛选器。"
+"请调整特性筛选器。"
 
 msgid ""
 "Data on ArkhamDB will be preserved, but all Campaign data and any edits made without internet might be lost.\n"
 "\n"
 "If you are having trouble with your account you can also reconnect."
 msgstr ""
-"在ArkhamDB上的资料将被保留，但所有的剧本资料以及任何没有网路连线时所做的编辑将无法储存。\n"
+"在ArkhamDB上的资料将被保留，但所有的剧本资料以及任何没有网路连线时所做的编辑将无法保存。\n"
 "\n"
 "如果你的帐户发生任何问题，可以尝试重新连线。"
 
@@ -1257,7 +1257,7 @@ msgstr ""
 "\n"
 "使用 + 按钮来创建新剧本。\n"
 "\n"
-"你可以使用此APP追踪记录剧本模式，包括调查员创伤、混乱袋、基础弱点、冒险日志以及所有牌组的经验。"
+"你可以使用此APP追踪记录剧本模式，包括调查员创伤、混乱袋、基础弱点、剧本日志以及所有牌组的经验。"
 
 msgid "Sort"
 msgstr "排序"
@@ -1269,7 +1269,7 @@ msgid ""
 msgstr ""
 "你可以将你的牌组上传至ArkhamDB与其他人分享。\n"
 "\n"
-"若选择分享，当你将来要变更牌组时，需要有网路连线。"
+"若选择分享，当你将来要更改牌组时，需要有网路连线。"
 
 msgid ""
 "It looks like you deleted this deck from ArkhamDB.\n"
@@ -1278,7 +1278,7 @@ msgid ""
 msgstr ""
 "你从ArkhamDB上将这个牌组删除了。\n"
 "\n"
-"如果剧本模式还在进行中，你可以将同一位调查员加回去以复原你的剧本资料。"
+"如果剧本模式还在进行中，你可以添加同一调查员，以恢复你的剧本资料。"
 
 #, javascript-format
 msgid ""
@@ -1324,7 +1324,7 @@ msgid "Upgrade deck"
 msgstr "升级牌组"
 
 msgid "Saving..."
-msgstr "储存中…"
+msgstr "保存中…"
 
 msgid "Flip Card"
 msgstr "将卡牌翻面"
@@ -1349,15 +1349,15 @@ msgid ""
 "\n"
 "Previous versions of your deck will still be accessible."
 msgstr ""
-"随著剧本推进，你可以使用牌组升级以追踪记录经验与故事卡\n"
+"随着剧本推进，你可以使用牌组升级以追踪记录经验与故事卡\n"
 "\n"
 "你牌组的先前版本仍然可以存取。"
 
 msgid "Save and Upgrade Decks"
-msgstr "储存并升级牌组"
+msgstr "保存并升级牌组"
 
 msgid "Only Save"
-msgstr "仅储存"
+msgstr "仅保存"
 
 msgid "You can opt-in to always seeing taboos and buiding decks with them in Settings."
 msgstr "你可以在设置中选择是否要检视禁卡表并以禁卡表规则构建牌组。"
@@ -1380,7 +1380,7 @@ msgid "Warning: this card contains possible spoilers for '${ card.pack_name }'."
 msgstr "警告: 这张卡牌可能含有“${ card.pack_name }”的剧透。"
 
 msgid "Pack Filters"
-msgstr "扩充筛选器"
+msgstr "扩充包筛选器"
 
 #, javascript-format
 msgid "${ count } Card"
@@ -1410,7 +1410,7 @@ msgid "Unable to update: you appear to be offline."
 msgstr "无法上传: 无网路连线。"
 
 msgid "We're having trouble updating your decks at this time. If the problem persists tap here to reauthorize."
-msgstr "更新牌组时遭遇到问题。如果问题无法解决，请按此重新授权。"
+msgstr "更新牌组时遭遇到问题。如果问题无法解决，请点击此处重新授权。"
 
 msgid "Multiplayer"
 msgstr "多人游戏"
@@ -1557,7 +1557,7 @@ msgid ""
 msgstr ""
 "这个牌组包含下次/前次升级的版本，无法上传至ArkhamDB。\n"
 "\n"
-"如果你想上传，可以使用复制功能来上传当前牌组的复制。"
+"如果你想上传，可以使用复刻功能来上传当前牌组的复刻。"
 
 #, javascript-format
 msgid "${ xp } (${ adjustment }) XP"
@@ -1582,7 +1582,7 @@ msgid "Deck Cards"
 msgstr "玩家卡牌"
 
 msgid "Save changes before upgrading"
-msgstr "在升级前储存变更"
+msgstr "在升级前保存更改"
 
 msgid "Number of clues on your location"
 msgstr "你所在地点的线索数量"
@@ -1654,10 +1654,10 @@ msgid "Cost: ${ actualCost }"
 msgstr "费用: ${ actualCost }"
 
 msgid "No Changes"
-msgstr "没有变更"
+msgstr "没有更改"
 
 msgid "Card changes"
-msgstr "卡牌变更"
+msgstr "卡牌更改"
 
 msgid "Upgrade History"
 msgstr "升级历程"
@@ -1714,7 +1714,7 @@ msgid "Proceed to <b>${ nextScenarioName }</b>."
 msgstr "进入<b>${ nextScenarioName }</b>。"
 
 msgid "Mark the scenarios you've played through to make the results start showing up in search results."
-msgstr "标示你已完成的冒险，使其可以出现在搜寻结果中。"
+msgstr "标记你已完成的冒险，使其可以出现在搜索结果中。"
 
 msgid "Loading"
 msgstr "读取中"
@@ -1727,7 +1727,7 @@ msgid "Experience points"
 msgstr "经验值"
 
 msgid "Upgrading your deck allows changes and experience to be tracked over the course of a campaign."
-msgstr "升级你的牌组允许你随著剧本推进记录牌组与经验的变化。"
+msgstr "升级你的牌组允许你随着剧本推进记录牌组与经验的变化。"
 
 msgid "Choose Investigator"
 msgstr "选择调查员"
@@ -1786,15 +1786,15 @@ msgstr "以冒险结果更新牌组"
 
 #, javascript-format
 msgid "In your Campaign Log, cross out <i>${ logEntry.text }</i>"
-msgstr "将冒险日志中的<i>${ logEntry.text }</i>划去。"
+msgstr "在剧本日志中划去<i>${ logEntry.text }</i>"
 
 #, javascript-format
 msgid "In your Campaign Log, under \"${ logEntry.section }\", cross out <i>${ logEntry.text }</i>"
-msgstr "在冒险日志中，“${ logEntry.section }”底下，将<i>${ logEntry.text }</i>划去。"
+msgstr "在剧本日志中，“${ logEntry.section }”底下，划去<i>${ logEntry.text }</i>"
 
 #, javascript-format
 msgid "In your Campaign Log, record that <i>${ logEntry.text }</i>"
-msgstr "在冒险日志中，记录下<i>${ logEntry.text }</i>"
+msgstr "在剧本日志中，记录下<i>${ logEntry.text }</i>"
 
 #, javascript-format
 msgid "Remove ${ card.name } (${ input.length })"
@@ -1807,7 +1807,7 @@ msgid "All weaknesses have been assigned."
 msgstr "所有弱点卡都已经被选择了。"
 
 msgid "Do you want to use the app to randomize weaknesses?"
-msgstr "你是否想使用此APP随机挑选弱点？"
+msgstr "你想使用APP来随机生成弱点吗？"
 
 #, javascript-format
 msgid "Because you are playing on <b>${ difficulty }</b> difficulty:"
@@ -1824,20 +1824,20 @@ msgstr "由于你尚未完成<b>${ scenarioName }</b>:"
 #, javascript-format
 msgid "Check Campaign Log. Because there is ${ count } mark under '${ logEntry.section }'"
 msgid_plural "Check Campaign Log. Because there are ${ count } marks under '${ logEntry.section }'"
-msgstr[0] "检查冒险日志。由于“${ logEntry.section }”底下有${ count }个标记"
+msgstr[0] "检查剧本日志。由于“${ logEntry.section }”底下有${ count }个标记"
 
 #, javascript-format
 msgid "Check Campaign Log. Because there is ${ count } entry under '${ logEntry.section }'"
 msgid_plural "Check Campaign Log. Because there are ${ count } entries under '${ logEntry.section }'"
-msgstr[0] "检查冒险日志。由于“${ logEntry.section }”底下有${ count }个项目"
+msgstr[0] "检查剧本日志。由于“${ logEntry.section }”底下有${ count }个项目"
 
 #, javascript-format
 msgid "Check Campaign Log. Because <i>${ entry }</i>"
-msgstr "检查冒险日志。由于<i>${ entry }</i>"
+msgstr "检查剧本日志。由于<i>${ entry }</i>"
 
 #, javascript-format
 msgid "Check Campaign Log, is the <i>${ logEntry.section }</i> not crossed off?"
-msgstr "检查冒险日志。是否<i>${ logEntry.section }</i>没有被划掉？"
+msgstr "检查剧本日志。是否<i>${ logEntry.section }</i>没有被划掉？"
 
 #, javascript-format
 msgid "${ investigators } must read <b>${ prompt }</b>."
@@ -1903,7 +1903,6 @@ msgstr "编辑名字"
 msgid "Guided Campaign"
 msgstr "引导剧本模式"
 
-#. This is a deck upgrade action.
 msgid ""
 "Looks like you are trying to undo a deck upgrade.\n"
 "\n"
@@ -1911,17 +1910,17 @@ msgid ""
 "\n"
 "You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
 msgstr ""
-"你正试著复原牌组升级。\n"
+"你正试着撤销牌组升级。\n"
 "\n"
 "注意: 此APP将不会从ArkhamDB上删除你最新的牌组更新，你的牌组依然会是上次更新的结果。\n"
 "\n"
-"你可以检视牌组并且删除最近的一次更新，来修正牌组。"
+"你可以查看牌组，并删除最近一次的'升级'操作，以此恢复原本的状态。"
 
 msgid "Undo"
 msgstr "撤销"
 
 msgid "In your Campaign Log, record that:"
-msgstr "在冒险日志中，记录下:"
+msgstr "在剧本日志中，记录下:"
 
 msgid "Enter a name for this deck."
 msgstr "为此牌组输入名称。"
@@ -1930,7 +1929,7 @@ msgid "Create deck"
 msgstr "创建牌组"
 
 msgid "Sign In"
-msgstr "登入"
+msgstr "登录"
 
 msgid "Upload"
 msgstr "上传"
@@ -1957,13 +1956,13 @@ msgid "Select Cards"
 msgstr "选择卡牌"
 
 msgid "Campaign Log"
-msgstr "冒险日志"
+msgstr "剧本日志"
 
 msgid "Choose entry to add to campaign log:"
-msgstr "选择一个项目新增至冒险日志:"
+msgstr "选择一个项目新增至剧本日志:"
 
 msgid "Edit campaign log"
-msgstr "编辑冒险日志"
+msgstr "编辑剧本日志"
 
 msgid "Draw chaos tokens"
 msgstr "抽取混乱标记"
@@ -1976,11 +1975,11 @@ msgstr "开始进行冒险。"
 
 #, javascript-format
 msgid "In your Campaign Log, record that <i>${ text }</i>"
-msgstr "在冒险日志中，记录下<i>${ text }</i>"
+msgstr "在剧本日志中，记录下<i>${ text }</i>"
 
 #, javascript-format
 msgid "In your Campaign Log, under \"${ logEntry.section }\", record <i>${ logEntry.text }</i>."
-msgstr "在冒险日志中，“${ logEntry.section }”下，记录<i>${ logEntry.text }</i>。"
+msgstr "在剧本日志中，“${ logEntry.section }”下，记录<i>${ logEntry.text }</i>。"
 
 #, javascript-format
 msgid "Add ${ tokenString } to the chaos bag."
@@ -2016,7 +2015,7 @@ msgid_plural "Each investigator pays ${ entry.xpCost } experience points to play
 msgstr[0] "要进行此冒险，每位调查员需要支付${ entry.xpCost }点经验值。"
 
 msgid "Import data"
-msgstr "汇入资料"
+msgstr "导入资料"
 
 #, javascript-format
 msgid "Upgrade ${ humanVersionNumber }: ${ deck.changes.spentXp } of ${ deck.availableExperience } XP"
@@ -2051,7 +2050,7 @@ msgid "Close"
 msgstr "关闭"
 
 msgid "Proceed without saving"
-msgstr "继续(不储存)"
+msgstr "继续(但不保存)"
 
 msgid "Proceed anyway"
 msgstr "仍要继续"
@@ -2061,12 +2060,12 @@ msgid ""
 "\n"
 "Once an upgrade has been saved, you can edit the deck as normal and the app will properly track the experience cost for any changes you make (the original versions of the deck can still be viewed from the deck's menu)."
 msgstr ""
-"有牌组的升级尚未储存。如果你希望此APP追踪你牌组变化时花费的经验，请在进入下一个冒险之前，按下每位调查员的“储存牌组升级”的按钮。\n"
+"有牌组的升级尚未保存。如果你希望此APP追踪你牌组变化时花费的经验，请在进入下一个冒险之前，按下每位调查员的“保存牌组升级”的按钮。\n"
 "\n"
-"当有升级被储存时，你可以正常地编辑牌组；此APP将会自动追踪任何改变所花费的经验值。(原始版本的牌组仍然可以从牌组选单中浏览)。"
+"当有升级被保存时，你可以正常地编辑牌组；此APP将会自动追踪任何改变所花费的经验值。(原始版本的牌组仍然可以从牌组菜单中查看)。"
 
 msgid "It looks like you edited the experience or trauma for an investigator, but have not saved it yet. Please go back and select ‘Save adjustments’ to ensure your changes are saved."
-msgstr "你编辑了一位调查员的创伤或经验值，但尚未储存。请按下“储存调整”的按钮以保留你的变化。"
+msgstr "你编辑了一位调查员的创伤或经验值，但尚未保存。请按下“保存调整”的按钮以保留你的变化。"
 
 msgid "Choose Side-Scenario"
 msgstr "选择支线冒险"
@@ -2087,7 +2086,7 @@ msgid ""
 msgstr ""
 "你是否确定要从剧本中移除此牌组？\n"
 "\n"
-"移除牌组后，你可以选择一个不同的牌组，但是经验值与故事支援卡只有在完成新冒险时才会储存。"
+"移除牌组后，你可以选择一个不同的牌组，但是经验值与故事支援卡只有在完成新冒险时才会保存。"
 
 msgid "Cannot remove"
 msgstr "无法移除"
@@ -2106,7 +2105,7 @@ msgid "Experience cost: ${ xpCost }"
 msgstr "经验花费: ${ xpCost }"
 
 msgid "Custom side scenario"
-msgstr "自订支线剧情"
+msgstr "自定义支线剧情"
 
 msgid "Scenario Name"
 msgstr "冒险名称"
@@ -2115,7 +2114,7 @@ msgid "Experience Cost"
 msgstr "经验费用"
 
 msgid "Custom scenario"
-msgstr "自订冒险"
+msgstr "自定义冒险"
 
 msgid ""
 "Campaign A and Campaign B\n"
@@ -2247,7 +2246,7 @@ msgid "Return to The Depths of Yoth"
 msgstr "重返幽嘶之城"
 
 msgid "Save XP"
-msgstr "储存经验"
+msgstr "保存经验"
 
 #, javascript-format
 msgid "${ xp } available experience, (${ parsedDeck.changes.spentXp } spent)"
@@ -2260,7 +2259,7 @@ msgid "Use app for scenario setup & resolutions"
 msgstr "使用此APP管理冒险设置与结局"
 
 msgid "Track campaign log and resolutions manually"
-msgstr "手动追踪冒险日志以及结局"
+msgstr "手动追踪剧本日志以及结局"
 
 msgid "Investigators"
 msgstr "调查员"
@@ -2332,15 +2331,15 @@ msgid ""
 "\n"
 "After a backup is selected, you will be able to choose which data to import."
 msgstr ""
-"此功能允许你从遗失的装置中回复资料。如果你已登入ArkhamDB，请在汇入剧本资料前重新授权。\n"
+"此功能允许你从遗失的设备中恢复资料。如果你已登录ArkhamDB，请在导入剧本资料前重新授权。\n"
 "\n"
-"选择备份后，你可以选择要汇入的资料。"
+"选择备份后，你可以选择要导入的资料。"
 
 msgid "This will let you backup your local decks and campaigns for safe-keeping. This can also be used to move them to another device."
-msgstr "备份本机的牌组与剧本资料。可以将资料移至另一装置。"
+msgstr "备份本机的牌组与剧本资料。可以将资料移至另一设备。"
 
 msgid "Save backup"
-msgstr "储存备份"
+msgstr "保存备份"
 
 msgid "Cannot request access"
 msgstr "无法要求存取"
@@ -2354,16 +2353,16 @@ msgid_plural "${ investigator.name } - ${ scenarioCount } scenarios"
 msgstr[0] "(${ investigator.name } - ${ scenarioCount }冒险"
 
 msgid "Import"
-msgstr "汇入"
+msgstr "导入"
 
 msgid "Missing decks"
 msgstr "找不到牌组"
 
 msgid "It seems like you have chosen to import a campaign without importing one or more non-ArkhamDB decks. The campaign can still be imported, however the deck information will be removed."
-msgstr "你汇入剧本资料但没有汇入任何非ArkhamDB的牌组。剧本资料仍可汇入，但牌组资料将会被移除。"
+msgstr "你导入剧本资料但没有导入任何非ArkhamDB的牌组。剧本资料仍可导入，但牌组资料将会被移除。"
 
 msgid "Import anyway"
-msgstr "仍要汇入"
+msgstr "仍要导入"
 
 msgid "New:"
 msgstr "新的:"
@@ -2378,10 +2377,10 @@ msgid "Local version appears to be newer:"
 msgstr "本机的版本较新:"
 
 msgid "Import selected data"
-msgstr "汇入选取的资料"
+msgstr "导入选取的资料"
 
 msgid "Select items to import"
-msgstr "选择汇入的项目"
+msgstr "选择导入的项目"
 
 msgid "Investigator trauma"
 msgstr "调查员创伤"
@@ -2466,7 +2465,7 @@ msgid "Start normally"
 msgstr "正常启动"
 
 msgid "Cache cleared"
-msgstr "暂存已清空"
+msgstr "缓存已清空"
 
 msgid "Rules"
 msgstr "规则"
@@ -2505,19 +2504,19 @@ msgid_plural "Show ${ spoilerCardsCount } spoilers"
 msgstr[0] "显示${ spoilerCardsCount }张剧透"
 
 msgid "Search player cards"
-msgstr "搜寻玩家卡"
+msgstr "搜索玩家卡"
 
 msgid "Search encounter cards"
-msgstr "搜寻遭遇卡"
+msgstr "搜索遭遇卡"
 
 msgid "Clear search filters"
 msgstr "卡牌搜索筛选"
 
 msgid "Search game text"
-msgstr "搜寻卡牌效果文本"
+msgstr "搜索卡牌效果文本"
 
 msgid "Search card backs"
-msgstr "搜寻卡背"
+msgstr "搜索卡背"
 
 msgid "Dark"
 msgstr "暗色"
@@ -2591,10 +2590,10 @@ msgid "Agility: ${ agility }"
 msgstr "敏捷: ${ agility }"
 
 msgid "Search options"
-msgstr "搜寻选项"
+msgstr "搜索选项"
 
 msgid "Search in:"
-msgstr "搜寻于:"
+msgstr "搜索于:"
 
 msgid "Show all available cards"
 msgstr "显示所有可用卡牌"
@@ -2785,7 +2784,7 @@ msgid "Slot: ${ card.slot }"
 msgstr "槽位: ${ card.slot }"
 
 msgid "Search rules"
-msgstr "搜寻规则"
+msgstr "搜索规则"
 
 msgid "Signature Weakness"
 msgstr "专属弱点"
@@ -2843,10 +2842,6 @@ msgstr "最新更新"
 msgid "Add cards"
 msgstr "新增卡牌"
 
-#, javascript-format
-msgid "Deck #${ deck.id }"
-msgstr "牌组#${ deck.id }"
-
 msgid "Tools"
 msgstr "工具"
 
@@ -2863,7 +2858,7 @@ msgid "Story assets and weaknesses"
 msgstr "故事支援及弱点卡"
 
 msgid "Clone deck"
-msgstr "复制牌组"
+msgstr "复刻牌组"
 
 msgid "Open in browser"
 msgstr "在浏览器中开启"
@@ -2933,10 +2928,10 @@ msgid "Reads \"${ badThing.prompt }\""
 msgstr "阅读\"${ badThing.prompt }\""
 
 msgid "Sign in to Dissonant Voices?"
-msgstr "登入Dissonant Voices？"
+msgstr "登录Dissonant Voices？"
 
 msgid "Dissonant Voices is an ongoing project by Mythos Busters to narrate the english scenario text for each Arkham Horror campaign."
-msgstr "Dissonant Voices是一个正在进行中的专案，由Mythos Busters提供英文版诡镇奇谈剧本之中，冒险文字的口述。"
+msgstr "Dissonant Voices是Mythos Busters团队推出的长期项目，旨在为《诡镇奇谈》每一个剧情篇章录入英文剧本旁白"
 
 msgid "Are you sure you want to delete this standalone?"
 msgstr "你是否确定要删除这个独立冒险？"
@@ -2989,7 +2984,7 @@ msgstr "行动"
 
 #. This is a deck upgrade action.
 msgid "Undo deck upgrade?"
-msgstr "复原牌组升级？"
+msgstr "撤销牌组升级？"
 
 msgid "<b>Additional Options</b>: When you upgrade a [[Spell]], you may instead pay the full experience cost on the higher level version and leave the lower level version in your deck (it does not count towards your deck size or the number of copies of that card in your deck)."
 msgstr "<b>额外选项</b>: 当你升级一个[[法术]]卡牌时，你可以选择支付较高等卡牌的全额经验，并且将低等级卡牌留在你的牌组中(不计入卡牌张数限制或同名卡牌张数上限)。"
@@ -3072,7 +3067,7 @@ msgstr "抽取随机弱点卡"
 
 #. This is a deck upgrade action.
 msgid "Undo deck change?"
-msgstr "复原牌组的变化？"
+msgstr "撤销牌组的变化？"
 
 #. This is a deck upgrade action.
 msgid ""
@@ -3080,19 +3075,19 @@ msgid ""
 "\n"
 "The app will NOT be able to undo these changes, so if you proceed again the changes might be applied twice. You should view the deck and manually undo the edits before reapplying the changes."
 msgstr ""
-"尝试复原储存的牌组。\n"
+"看起来你正在尝试撤销牌组保存操作。\n"
 "\n"
-"此APP无法复原这些变化，当你再次按下继续时，这些变化可能会重复被计算。在重新改变牌组之前请先手动检验牌组。"
+"此APP无法撤销此次更改，若你再次执行操作，相关改动可能会被重复应用。建议你先查看牌组内容，手动撤销编辑操作后，再重新应用更改。"
 
 #. This is a deck upgrade action.
 msgid "Undo anyway"
-msgstr "仍要复原"
+msgstr "仍要撤销"
 
 msgid "Save deck changes"
-msgstr "储存牌组变化"
+msgstr "保存牌组变化"
 
 msgid "It looks like one or more deck changes are unsaved."
-msgstr "牌组变化尚未储存。"
+msgstr "牌组变化尚未保存。"
 
 #, javascript-format
 msgid "${ handle }'s Friends"
@@ -3103,7 +3098,7 @@ msgstr "朋友"
 
 #, javascript-format
 msgid "Search for ${ searchTerm }"
-msgstr "搜寻${ searchTerm }"
+msgstr "搜索${ searchTerm }"
 
 msgid "Friend Requests"
 msgstr "交友邀请"
@@ -3112,20 +3107,20 @@ msgid "Pending Friend Requests"
 msgstr "待回复的交友邀请"
 
 msgid "Search for friends to add"
-msgstr "搜寻要加入的朋友"
+msgstr "搜索要加入的朋友"
 
 msgid "Search Results"
-msgstr "搜寻结果"
+msgstr "搜索结果"
 
 #, javascript-format
 msgid "No results found for search '${ searchResults.term }'."
 msgstr "找不到符合“${ searchResults.term }”的结果。"
 
 msgid "Clear search"
-msgstr "清除搜寻"
+msgstr "清除搜索"
 
 msgid "Search friends"
-msgstr "搜寻朋友"
+msgstr "搜索朋友"
 
 #, javascript-format
 msgid "${ cycleCount } Cycle"
@@ -3141,13 +3136,13 @@ msgid "Encounter Spoilers"
 msgstr "遭遇组剧透"
 
 msgid "Support"
-msgstr "支援"
+msgstr "支持"
 
 msgid "Account Name"
 msgstr "帐户名称"
 
 msgid "Choose a handle for your account"
-msgstr "为你的帐户选择一个名称"
+msgstr "为你的帐户选择一个用户名"
 
 msgid "Your Friends"
 msgstr "你的朋友"
@@ -3156,8 +3151,8 @@ msgid ""
 "This app works just fine without an account.\n"
 "But signing in will allow you to sync campaigns between devices, with more features planned for the future."
 msgstr ""
-"此APP不用登入帐户即可运作。\n"
-"登入可以允许你在不同装置间同步，将来也计划加入更多新功能。"
+"此APP不用登录帐户即可运作。\n"
+"登录可以允许你在不同设备间同步，将来也计划加入更多新功能。"
 
 #, javascript-format
 msgid "${ pendingFriendCount } pending request"
@@ -3173,7 +3168,7 @@ msgid "Account name"
 msgstr "帐户名称"
 
 msgid "Choose a handle"
-msgstr "选择一个名称"
+msgstr "选择一个用户名"
 
 msgid "ArkhamDB Account"
 msgstr "ArkhamDB帐户"
@@ -3212,7 +3207,7 @@ msgid "Would you like to create a new account instead?"
 msgstr "你是否要创建新帐户？"
 
 msgid "Are you trying to sign in to an existing account?"
-msgstr "你是否尝试登入既有帐户？"
+msgstr "你是否尝试登录已有帐户？"
 
 #, javascript-format
 msgid ""
@@ -3231,17 +3226,17 @@ msgid "Sign up"
 msgstr "注册"
 
 msgid "Sign in"
-msgstr "登入"
+msgstr "登录"
 
 msgid ""
 "Using an Arkham Cards account will allow you to backup and sync your campaign data between devices.\n"
 "More features are in the works."
 msgstr ""
-"使用Arkham Cards帐户可允许你备份与在不同装置之间同步你的剧本资料。\n"
+"使用Arkham Cards帐户可允许你备份与在不同设备之间同步你的剧本资料。\n"
 "更多新功能敬请期待。"
 
 msgid "Sign in to your account"
-msgstr "登入你的帐户"
+msgstr "登录你的帐户"
 
 msgid "Create a new account"
 msgstr "创建新帐户"
@@ -3250,13 +3245,13 @@ msgid "Sign up with email"
 msgstr "使用email注册"
 
 msgid "Sign in with email"
-msgstr "使用email登入"
+msgstr "使用email登录"
 
 msgid "Sign out"
 msgstr "登出"
 
 msgid "Sign in to app"
-msgstr "登入APP"
+msgstr "登录APP"
 
 msgid "Problem reading from ArkhamDB"
 msgstr "无法从ArkhamDB读取"
@@ -3277,7 +3272,7 @@ msgid "Reconnect"
 msgstr "重新连线"
 
 msgid "Logged in"
-msgstr "已登入"
+msgstr "已登录"
 
 msgid "Synchronize decks"
 msgstr "同步牌组"
@@ -3286,7 +3281,7 @@ msgid "Log out"
 msgstr "登出"
 
 msgid "Log in"
-msgstr "登入"
+msgstr "登录"
 
 msgid "ArkhamDB"
 msgstr "ArkhamDB"
@@ -3320,7 +3315,7 @@ msgid "Chaos Bag (${ tokenCount })"
 msgstr "混乱袋(${ tokenCount })"
 
 msgid "Save upgrade"
-msgstr "储存升级"
+msgstr "保存升级"
 
 msgid "Earned experience:"
 msgstr "获得经验:"
@@ -3337,15 +3332,15 @@ msgid ""
 msgstr ""
 "你确定要登出Arkham Cards？\n"
 "\n"
-"你上传的剧本或下载的剧本将从本装置中移除。再次登入时可以重新同步。\n"
+"你上传的剧本或下载的剧本将从本设备中移除。再次登录时可以重新同步。\n"
 "\n"
-"注意: 未登入时所做的改变可能会遗失。"
+"注意: 未登录时所做的改变可能会遗失。"
 
 msgid "Name required"
 msgstr "必须输入名称"
 
 msgid "You must specify a name for custom campaigns."
-msgstr "自订的剧本必须要有名称。"
+msgstr "自定义的剧本必须要有名称。"
 
 msgid "Export diagnostic data"
 msgstr "汇出诊断资料"
@@ -3529,10 +3524,10 @@ msgid "Access"
 msgstr "存取"
 
 msgid "Searching cards..."
-msgstr "搜寻卡牌…"
+msgstr "搜索卡牌…"
 
 msgid "This appears to be one of your decks from ArkhamDB, however you are not currently logged in. If you wish to make edits, please login through the app settings."
-msgstr "这似乎是你在ArkhamDB上的牌组之一，但你现在尚未登入。如果你想编辑牌组，请从'设置'处登入ArkhamDB。"
+msgstr "这似乎是你在ArkhamDB上的牌组之一，但你现在尚未登录。如果你想编辑牌组，请从'设置'处登录ArkhamDB。"
 
 msgid "Leave campaign"
 msgstr "离开剧本"
@@ -3556,7 +3551,7 @@ msgid "View players"
 msgstr "检视玩家"
 
 msgid "Clear card cache"
-msgstr "清除卡牌暂存"
+msgstr "清除卡牌缓存"
 
 msgid "Uploading..."
 msgstr "上传中…"
@@ -3587,7 +3582,7 @@ msgstr "未花费的经验"
 
 #, javascript-format
 msgid "${ unspentXp } saved"
-msgstr "${ unspentXp }已储存"
+msgstr "${ unspentXp }已保存"
 
 #, javascript-format
 msgid "Scenario Card - ${ difficultyStr }"
@@ -3597,7 +3592,7 @@ msgid "Scenario Card"
 msgstr "冒险卡"
 
 msgid "This appears to be one of your decks from ArkhamDB, however you seem to be logged into a different ArkhamDB account? If you wish to make edits, please login through the app settings."
-msgstr "这似乎是你在ArkhamDB上的牌组之一，但你现在登入的帐户不符。如果你想编辑牌组，请从'设置'处登入ArkhamDB。"
+msgstr "这似乎是你在ArkhamDB上的牌组之一，但你现在登录的帐户不符。如果你想编辑牌组，请从'设置'处登录ArkhamDB。"
 
 #, javascript-format
 msgid "${ tokens[0] } and ${ tokens[1] }"
@@ -3607,7 +3602,7 @@ msgid "Dark Matter"
 msgstr "黑暗物质"
 
 msgid "Impending Doom"
-msgstr ""
+msgstr "毁灭将至"
 
 msgid "Memories"
 msgstr "记忆"
@@ -3623,18 +3618,18 @@ msgid ""
 "\n"
 "First of all, you'll need to create a handle for your account."
 msgstr ""
-"感谢您登入Arkham Cards。\n"
+"感谢您登录Arkham Cards。\n"
 "\n"
-"首先，您需要为您的帐户创建一个名称。"
+"首先，您需要为您的帐户创建一个用户名。"
 
 msgid "People will be able to search for friends using their handle so you can join their campaigns."
-msgstr "玩家将透过名称搜寻好友，互相加入剧本。"
+msgstr "玩家将通过用户名搜索好友，互相加入剧本。"
 
 msgid "Now that you are signed in, you should have access to your saved campaigns."
-msgstr "您已经登入，可以存取已储存的剧本。"
+msgstr "您已经登录，可以获取已保存的剧本。"
 
 msgid "Campaigns can now be 'uploaded' so they can be synced between devices or shared with friends."
-msgstr "剧本现在可以'上传'，在不同装置之间同步，或者与朋友共享。"
+msgstr "剧本现在可以'上传'，在不同设备之间同步，或者与朋友共享。"
 
 msgid "Welcome"
 msgstr "欢迎"
@@ -3654,10 +3649,10 @@ msgstr "放逐故事卡"
 
 #, javascript-format
 msgid "Fan-made scenario by ${ custom.creator }"
-msgstr "${ custom.creator }制作的非官方剧本"
+msgstr "由${ custom.creator }制作的非官方冒险"
 
 msgid "If you are a custom content creator who has a \"finished\" campaign you'd like to see in the app, contact me at arkhamcards@gmail.com. Custom campaigns are a fair amount of work, but I'd love to support the community in anyway I can."
-msgstr "如果你是创作者，并且有\"已完成\"的剧本，希望APP能够支援，请通过arkhamcards@gmail.com联系我。非官方剧本的支援并不容易，但我会尽己所能的为社群提供支援。"
+msgstr "如果你是创作者，并且有\"已完成\"的剧本，希望APP能够支持，请通过arkhamcards@gmail.com联系我。非官方剧本的支持并不容易，但我会尽己所能的为社群提供支持。"
 
 msgid "Alice in Wonderland"
 msgstr "诡境梦游"
@@ -3723,13 +3718,13 @@ msgid "Add new"
 msgstr "新增"
 
 msgid "Changes have been recorded."
-msgstr "变更已被记录。"
+msgstr "更改已被记录。"
 
 msgid "No adjustments need saving."
-msgstr "没有变更。"
+msgstr "没有更改。"
 
 msgid "When you have finished making adjustments, press the 'Save' button to record your changes."
-msgstr "调整完成时，按下'储存'按钮来记录你的变更。"
+msgstr "调整完成时，按下'保存'按钮来记录你的更改。"
 
 msgid "This deck will be upgraded with XP and any new story cards will be added or removed as specified."
 msgstr "这副牌组将会记录获得经验值、卡牌升级以及任何故事卡的加入/移除。"
@@ -3742,7 +3737,7 @@ msgid "Earned XP:"
 msgstr "已获得XP:"
 
 msgid "Saved"
-msgstr "已储存"
+msgstr "已保存"
 
 msgid ""
 "This investigator does not have a deck associated with it.\n"
@@ -3752,7 +3747,7 @@ msgstr ""
 "如果你选择一副牌组，此APP可以协助你追踪花费过的经验、故事支援的变化以及牌组构建需求。"
 
 msgid "Now that your upgrade has been saved, when visiting the deck be sure to use the 'Edit' button when making card changes."
-msgstr "你的升级已经储存完毕，如果要变更卡牌，请使用'编辑'按钮。"
+msgstr "你的升级已经保存完毕，如果要更改卡牌，请使用'编辑'按钮。"
 
 msgid "What exactly does the app handle?"
 msgstr "这个APP能做哪些事情？"
@@ -3762,7 +3757,7 @@ msgid ""
 "If you are building your deck with the app, it will also handle cards like Arcane Research and Shrewd Analysis (if you allow the app to randomize your upgrades).\n"
 "If you find that you made a mistake after you upgraded your deck, you can 'adjust' the available experience when editing a deck."
 msgstr ""
-"具体来说，这个APP包含电子冒险日志的所有功能。\n"
+"具体来说，这个APP包含电子剧本日志的所有功能。\n"
 "如果你使用APP构建牌组，能够替你处理类似奥术研究和老练分析(如果你允许APP随机挑选你的升级)的卡牌效果。\n"
 "如果你升级完牌组后，发现有误，你也能在编辑牌组时'调整'可用的经验值。"
 
@@ -3773,16 +3768,16 @@ msgid ""
 msgstr ""
 "以下数字已经包含了在结局中你可能获得的任何创伤、胜利点数和故事支援卡。\n"
 "\n"
-"如果你有任何其他APP没有处理到的卡牌或效果，你也能在下方储存每个调查员的结果之前做调整。"
+"如果你有任何其他APP没有处理到的卡牌或效果，你也能在下方保存每个调查员的结果之前做调整。"
 
 msgid "Learn more"
 msgstr "了解更多"
 
 msgid "Campaign log"
-msgstr "冒险日志"
+msgstr "剧本日志"
 
 msgid "Record in campaign log"
-msgstr "记录在冒险日志中"
+msgstr "记录在剧本日志中"
 
 msgid "Review and add records"
 msgstr "查看或新增纪录"
@@ -3812,17 +3807,17 @@ msgid "Random results"
 msgstr "随机结果"
 
 msgid "Select Traits"
-msgstr "选择属性"
+msgstr "选择特性"
 
 msgid "Random weaknesses will be drawn that match these traits."
-msgstr "抽取符合这些属性的随机弱点。"
+msgstr "抽取符合这些特性的随机弱点。"
 
 msgid "Edit selection"
 msgstr "编辑选择"
 
 #, javascript-format
 msgid "Check Campaign Log. <i>If ${ logEntry.text }</i>"
-msgstr "查看冒险日志。<i>如果${ logEntry.text }</i>"
+msgstr "查看剧本日志。<i>如果${ logEntry.text }</i>"
 
 msgid "Discord"
 msgstr "Discord"
@@ -3835,15 +3830,15 @@ msgstr "Telegram"
 
 #, javascript-format
 msgid "In your Campaign Log, under \"${ section }\", record #name#. "
-msgstr "在冒险日志中，\"${ section }\"下，纪录下#name#。"
+msgstr "在剧本日志中，\"${ section }\"下，纪录下#name#。"
 
 #, javascript-format
 msgid "In your Campaign Log, under \"${ logEntry.section }\", cross out <i>${ logEntry.text }</i>."
-msgstr "在冒险日志中，\"${ logEntry.section }\"下，划掉<i>${ logEntry.text }</i>。"
+msgstr "在剧本日志中，\"${ logEntry.section }\"下，划掉<i>${ logEntry.text }</i>。"
 
 #, javascript-format
 msgid "In your Campaign Log, under \"${ logEntry.section }\", record <i>${ logEntry.text }</i>"
-msgstr "在冒险日志中，\"${ logEntry.section }\"下，记录下<i>${ logEntry.text }</i>。"
+msgstr "在剧本日志中，\"${ logEntry.section }\"下，记录下<i>${ logEntry.text }</i>"
 
 msgid "Unarchive campaign"
 msgstr "未归档剧本"
@@ -3898,17 +3893,17 @@ msgid "Edit my spoiler settings"
 msgstr "编辑我的剧透设置"
 
 msgid "Crown of Egil"
-msgstr ""
+msgstr "埃吉尔王冠"
 
 msgid "The Crown of Egil"
-msgstr ""
+msgstr "埃吉尔的王冠"
 
 msgid "Traces of Egil"
-msgstr ""
+msgstr "埃吉尔的踪迹"
 
 #, javascript-format
 msgid "Fan-made campaign by ${ author }"
-msgstr "${ author }制作的非官方剧本"
+msgstr "由${ author }制作的非官方剧本"
 
 msgid "Sort ignores punctuation"
 msgstr "排序时忽略标点符号"
@@ -3982,13 +3977,13 @@ msgid "Show all cards"
 msgstr "显示所有卡牌"
 
 msgid "Disable to choose individual packs to show"
-msgstr ""
+msgstr "无法选择要显示的单个扩充包"
 
 msgid "All cards are shown throughout the app"
 msgstr "APP会把所有的卡牌显示出来"
 
 msgid "Use these controls to limit which cards are visible while searching, building decks, or upgrading cards to those in your own collection."
-msgstr "使用这些选项来限制搜索、构建牌组或升级卡牌时(在你的收藏中)可用的卡片。"
+msgstr "使用这些选项来限制搜索、构建牌组或升级卡牌时(在你的收藏中)可用的卡牌。"
 
 msgid "All Cycles and Packs"
 msgstr "所有的循环和扩充包"
@@ -3997,7 +3992,7 @@ msgid "Record that..."
 msgstr "记录下……"
 
 msgid "Player card entries only"
-msgstr ""
+msgstr "仅限玩家卡条目"
 
 msgid "Accept friend request"
 msgstr "接受交友邀请"
@@ -4033,7 +4028,7 @@ msgid "You cannot have more than 5 level 0 Rogue cards"
 msgstr "你不能加入超过5张等级0的流浪者卡牌"
 
 msgid "Sign into Arkham Cards on the Settings tab to enable"
-msgstr "在设置页面登入Arkham Cards以启用"
+msgstr "在设置页面登录Arkham Cards以启用"
 
 #, javascript-format
 msgid "${ spent } of ${ supplyIcon } ${ total }"
@@ -4055,11 +4050,11 @@ msgid "Reset card database"
 msgstr "重置卡牌资料库"
 
 msgid "Mythos Busters"
-msgstr "Mythos Busters"
+msgstr ""
 
 #, javascript-format
 msgid "This app is made possible by the continued support of our fans on ${ patreonLink } and the ${ mythosBustersLink } podcast."
-msgstr "感谢${ patreonLink }和${ mythosBustersLink } podcast上的粉丝持续地提供支持，使这个APP成为可能。"
+msgstr "感谢${ patreonLink }和${ mythosBustersLink } 博客节目粉丝持续地提供支持，使这个APP成为可能。"
 
 msgid ""
 "The card database has been reset.\n"
@@ -4091,7 +4086,7 @@ msgid "${ textModifier }, draws another"
 msgstr "${ textModifier }，揭示另一个标记"
 
 msgid "Fix duplicates"
-msgstr ""
+msgstr "修正重复项"
 
 msgid "Do you want to use the app to choose a random partner?"
 msgstr "你是否要用APP随机帮你选择一个伙伴？"
@@ -4107,7 +4102,7 @@ msgstr "探险队"
 
 #, javascript-format
 msgid "In the ${ sectionName } section of the Campaign Log, cross out ${ partnerName },"
-msgstr "在剧本日志中${ sectionName }部分，划掉${ partnerName }。"
+msgstr "在剧本日志中${ sectionName }部分，划掉${ partnerName }，"
 
 #, javascript-format
 msgid "In the ${ sectionName } section of the Campaign Log, write \"MIA\" next to ${ partnerName }."
@@ -4221,7 +4216,7 @@ msgid "Review and draw weaknesses"
 msgstr "查看并抽取弱点"
 
 msgid "Choose expansions for basic weakness"
-msgstr "选择基础弱点来源的扩充包"
+msgstr "选择基础弱点的来源扩展包"
 
 msgid "Uploading campaign"
 msgstr "剧本上传中"
@@ -4232,13 +4227,13 @@ msgid_plural "${ input.prompt } (choose ${ quantity })"
 msgstr[0] "${ input.prompt } (选择${ quantity })"
 
 msgid "This deck is owned by another player. You can record the upgrade now and they will be given an opportunity to save the changes to their deck when they next open the app."
-msgstr "这副牌组属放另一位玩家。你可以现在记录升级，他们下次使用APP时可以选择保存对他们牌组的变更。"
+msgstr "这副牌组属放另一位玩家。你可以现在记录升级，他们下次使用APP时可以选择保存对他们牌组的更改。"
 
 msgid "Changes have been recorded. You can apply these changes to your deck on the main screen of the campaign under your investigator."
-msgstr "已记录变更。你可以在剧本主页面你的调查员下方套用这次变更。"
+msgstr "已记录更改。你可以在剧本主页面你的调查员下方应用这次更改。"
 
 msgid "Changes have been recorded. The owner of this deck can apply these changes to their deck on the main screen of the campaign under their investigator."
-msgstr "已记录变更。牌组的拥有者可以在剧本主页面他的调查员下方套用这次变更。"
+msgstr "已记录更改。牌组的拥有者可以在剧本主页面他的调查员下方应用这次更改。"
 
 msgid "Tarot card"
 msgstr "塔罗牌"
@@ -4461,10 +4456,10 @@ msgid "Each investigator defeated during this game suffers 1 trauma of their cho
 msgstr "本局游戏期间被击败的每位调查员在其结局期间受到任意1点创伤。"
 
 msgid "An app update is required to access this campaign."
-msgstr ""
+msgstr "需要更新应用程序才能参与此剧本。"
 
 msgid "Note that this is an ArkhamCards account, which is separate from your ArkhamDB account."
-msgstr ""
+msgstr "请注意，这是一个 ArkhamCards 账号，与你的 ArkhamDB 账号相互独立。"
 
 msgid "Side Deck"
 msgstr "副牌组"
@@ -4479,10 +4474,10 @@ msgid "Creating standalone..."
 msgstr "建立独立冒险..."
 
 msgid "Campaign will be synced between devices and can be shared with friends"
-msgstr "剧本将会在装置之间同步，并且能够与朋友共享"
+msgstr "剧本将会在设备之间同步，并且能够与朋友共享"
 
 msgid "Campaign will be local to this device, you can choose to upload it later"
-msgstr "剧本将会保存在本机装置，你可以选择稍后再上传"
+msgstr "剧本将会保存在本机设备，你可以选择稍后再上传"
 
 #, javascript-format
 msgid "(${ count } card)"
@@ -4512,7 +4507,7 @@ msgid "Show decks from other campaigns"
 msgstr "显示其它剧本使用牌组"
 
 msgid "Trait Choice"
-msgstr "选择属性"
+msgstr "选择特性"
 
 msgid "Blessed"
 msgstr "祝福"
@@ -4524,7 +4519,7 @@ msgid "Blessed and Cursed"
 msgstr "祝福与诅咒萦绕"
 
 msgid "Select Option"
-msgstr ""
+msgstr "选择选项"
 
 msgid "Move to deck"
 msgstr "移至牌组"
@@ -4551,7 +4546,7 @@ msgid "Claim previous scenario XP"
 msgstr "取得上一场冒险获得经验"
 
 msgid "Apply changes from last completed scenario"
-msgstr "套用上一场已完成冒险的变更"
+msgstr "应用上一场已完成冒险的更改"
 
 msgid "Hide campaign decks"
 msgstr "隐藏冒险牌组"
@@ -4582,11 +4577,11 @@ msgid ""
 msgstr ""
 "在这个APP中关于《诡镇奇谈: 卡牌版》的所有资讯，无论文字或图片，版权皆属于Fantasy Flight Games。此应用程序并非由Fantasy Flight Games创造、附属于Fantasy Flight Games、受Fantasy Flight Games认可或支持。\n"
 "\n"
-"此应用程序由Daniel Salinas创设，作为一个非官方计划，帮助贡献《诡镇奇谈: 卡牌版》社群。设计来自于${ visualDesigner }，以及${ dissonantVoicesDeveloper }、${ chaosBagDeveloper }和${ toolingDeveloper }的额外开发。如果你收藏管理著大量的牌组和剧本，我希望这个应用程序对你有帮助。\n"
+"此应用程序由Daniel Salinas创设，作为一个非官方计划，帮助贡献《诡镇奇谈: 卡牌版》社群。设计来自于${ visualDesigner }，以及${ dissonantVoicesDeveloper }、${ chaosBagDeveloper }和${ toolingDeveloper }的额外开发。如果你收藏管理着大量的牌组和剧本，我希望这个应用程序对你有帮助。\n"
 "\n"
 "欢迎通过电子邮件提供反馈和错误报告: [arkhamcards@gmail.com](mailto:arkhamcards@gmail.com)\n"
 "\n"
-"非常感谢ArkhamDB.com提供结构化的数据、API存取和卡片图像。没有他们的持续支持，这个计划就不可能实现。"
+"非常感谢ArkhamDB.com提供结构化的数据、API存取和卡牌图像。没有他们的持续支持，这个计划就不可能实现。"
 
 #, javascript-format
 msgid ""
@@ -4627,7 +4622,7 @@ msgstr ""
 "• 原版图标设计: ${ visualDesigner }"
 
 msgid "Call of the Plaguebearer"
-msgstr ""
+msgstr "瘟疫使者的呼唤"
 
 msgid "Eliminated"
 msgstr "已退场"
@@ -4639,7 +4634,7 @@ msgid "Reauthorize ArkhamDB"
 msgstr "重新授权ArkhamDB"
 
 msgid "Login required to save deck upgrade"
-msgstr "保存升级需要登入帐户"
+msgstr "保存升级需要登录帐户"
 
 msgid "Note: this campaign is a fairly new addition to the app and may contain some mistakes."
 msgstr "注意：这个剧本新加入APP之中不久，可能还有许多错误。"
@@ -4657,10 +4652,10 @@ msgid "Patrol"
 msgstr "巡逻"
 
 msgid "Consternation on the Constellation"
-msgstr ""
+msgstr "星座号惊魂"
 
 msgid "Deck contains custom content"
-msgstr ""
+msgstr "牌组包含自定义内容"
 
 msgid "Player"
 msgstr "玩家"
@@ -4675,16 +4670,13 @@ msgid "Show fan-made cards"
 msgstr "显示非官方卡牌"
 
 msgid "Reset onboarding"
-msgstr ""
+msgstr "重置新手指引"
 
 msgid "Signing into Arkham Cards will let you backup your campaigns between your devices and share in-progress campaigns with other friends."
-msgstr "登入Arkham Cards能让你可以在不同装置之间备份剧本，也可以与朋友共享进行中的剧本。"
+msgstr "登录Arkham Cards能让你可以在不同设备之间备份剧本，也可以与朋友共享进行中的剧本。"
 
 msgid "Recent updates"
 msgstr "近期更新"
-
-msgid "Learn about recently added features"
-msgstr "了解最近新增的功能"
 
 msgid ""
 "Using an Arkham Cards account will allow you to backup and sync your campaign data between devices.\n"
@@ -4702,7 +4694,7 @@ msgid "Sharing campaigns"
 msgstr "分享剧本"
 
 msgid "Sign up with Arkham Cards"
-msgstr "登入Arkham Cards"
+msgstr "登录Arkham Cards"
 
 msgid "Upload a campaign"
 msgstr "上传剧本"
@@ -4711,18 +4703,10 @@ msgid "Add a friend"
 msgstr "新增朋友"
 
 msgid "Enjoy the campaign"
-msgstr ""
+msgstr "享受这场冒险吧"
 
 msgid "Did you know campaigns can be shared with friends using this app?"
 msgstr "你知道使用本APP可以让你在朋友之间共享剧本吗？"
-
-msgid ""
-"This deck contains new cards that the app hasn't seen before.\n"
-"\n"
-"Please go to the 'Settings' tab and choose 'Check ArkhamDB for updates.'\n"
-"\n"
-"When it is finished, you can try to load the deck again."
-msgstr ""
 
 msgid "Other investigator cards"
 msgstr "其它调查员卡"
@@ -4778,7 +4762,7 @@ msgid "Draft from card collection"
 msgstr "从收藏中抽选卡牌"
 
 msgid "Disable to choose which packs to draft from"
-msgstr "取消勾选以自订抽选卡牌的扩充包"
+msgstr "取消勾选以自定义抽选卡牌的扩充包"
 
 msgid "Draft using your card collection"
 msgstr "在你的收藏中抽选卡牌"
@@ -4799,7 +4783,7 @@ msgid "Choose packs"
 msgstr "选择扩充包"
 
 msgid "This tool lets you build a deck progressively, choosing one card at a time from a limited set of cards."
-msgstr "此工具可让你逐步构建牌组，从一组有限的卡片中一次选择一张卡片。"
+msgstr "此工具可让你逐步构建牌组，从一组有限的卡牌中一次选择一张卡牌。"
 
 msgid "Each 'hand' of cards is taken at random from all possible cards that are allowed given the current investigator + deckbuilding option choices you have made."
 msgstr "根据你所选的调查员和其牌组构建选项，每批“手”牌都是从所有你可以用的牌之中随机选择的。"
@@ -4842,7 +4826,7 @@ msgstr ""
 "\n"
 "如果你想抽选卡牌，请移除一些卡牌或构建一个新牌组。\n"
 "\n"
-"目前此APP仅支援等级0卡牌的抽选。"
+"目前此APP仅支持等级0卡牌的抽选。"
 
 msgid "Draft Cards"
 msgstr "抽选卡牌"
@@ -4947,7 +4931,7 @@ msgid "Deck Id"
 msgstr "牌组id"
 
 msgid "Symphony of Erich Zann"
-msgstr ""
+msgstr "埃里奇·赞之曲"
 
 #, javascript-format
 msgid "${ card.title } (inverted)"
@@ -4959,13 +4943,13 @@ msgid "Destiny Tarot Reading"
 msgstr "命运塔罗解牌"
 
 msgid "The Tatterdemalion"
-msgstr ""
+msgstr "褴褛者号"
 
 msgid "Electric Nightmare"
-msgstr ""
+msgstr "电子梦魇"
 
 msgid "Mission Briefing"
-msgstr ""
+msgstr "行动简介"
 
 msgid "Lost Quantum"
 msgstr ""
@@ -5040,16 +5024,15 @@ msgid "Loading account details..."
 msgstr "读取帐户资料……"
 
 msgid "Are you sure that you want to <b>permanently</b> delete your account? This <b>cannot be undone</b>."
-msgstr "你确定你要<b>永久</b>删除你的帐户？这么做<b>无法复原</b>。"
+msgstr "你确定你要<b>永久</b>删除你的帐户？此操作<b>无法撤销</b>。"
 
 #, javascript-format
 msgid "You are currently signed in as <b>${ handle }</b>."
-msgstr ""
+msgstr "您当前以<b>${ handle }</b>的身份登录。"
 
 msgid "The friend's campaign that you have participated in will have your decks removed:"
 msgid_plural "The ${ joinedCampaignCount } campaigns from friends that you have participated in will have your decks removed:"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "你的牌组将从好友的剧本中移除："
 
 msgid "I understand that all data will be deleted permanently."
 msgstr "我了解所有资料将被永久地删除。"
@@ -5084,6 +5067,9 @@ msgid ""
 "\n"
 "Please check for pending app updates and try again later."
 msgstr ""
+"抱歉，该应用目前暂不支持此类自定义卡牌功能，但我们正在开发中！\n"
+"\n"
+"请检查应用是否有待更新版本，稍后重试。"
 
 msgid "Customizations"
 msgstr "升级"
@@ -5127,19 +5113,19 @@ msgid "The Colour Out of Space"
 msgstr "星之彩"
 
 msgid "Remove trait"
-msgstr "移除属性"
+msgstr "移除特性"
 
 #, javascript-format
 msgid "Choose ${ quantity } trait"
 msgid_plural "Choose ${ quantity } traits"
-msgstr[0] "选择${ quantity }个属性"
+msgstr[0] "选择${ quantity }个特性"
 
 msgid "Chosen trait"
 msgid_plural "Chosen traits"
-msgstr[0] "已选择的属性"
+msgstr[0] "已选择的特性"
 
 msgid "Add trait"
-msgstr "加入属性"
+msgstr "加入特性"
 
 msgid "Embark"
 msgstr "启程"
@@ -5156,7 +5142,7 @@ msgstr "选择目的地"
 
 #, javascript-format
 msgid "${ investigator.name } Fan-Made Challenge Scenario by ${ scenario.custom.creator }"
-msgstr ""
+msgstr "由${ scenario.custom.creator }制作的非官方挑战冒险${ investigator.name }"
 
 msgid "Cyclopean Foundations"
 msgstr ""
@@ -5207,7 +5193,7 @@ msgid "Against the Wendigo"
 msgstr ""
 
 msgid "Non-canon Content"
-msgstr ""
+msgstr "非官方内容"
 
 msgid "Fan-made Campaigns"
 msgstr "非官方剧本"
@@ -5216,7 +5202,7 @@ msgid "Fan-made Scenarios"
 msgstr "非官方冒险"
 
 msgid "Currently here"
-msgstr "目前位置"
+msgstr "当前位置"
 
 msgid "Already visited"
 msgstr "已造访"
@@ -5232,7 +5218,7 @@ msgid "Departing from ${ location }"
 msgstr "离开${ location }"
 
 msgid "Customization upgrades"
-msgstr "特制升级"
+msgstr "定制升级"
 
 msgid "Special discounts"
 msgstr "经验折扣"
@@ -5259,7 +5245,7 @@ msgid "Select scenario effects difficulty"
 msgstr "选择冒险效果难度"
 
 msgid "In order to support custom modes like \"Stan-hard\", you may choose to use either side of the scenario reference card to show token effects and odds calculations in the app."
-msgstr ""
+msgstr "为支持“标准”等自定义模式，你可以选择使用冒险参考卡的任意一面，在APP中展示标记效果及概率计算。"
 
 msgid "Disabled"
 msgstr "关闭"
@@ -5276,7 +5262,7 @@ msgid "You cannot have more than 15 level 0-1 Guardian and/or Survivor cards"
 msgstr "你不能加入超过15张等级0-1的守卫者和求生者卡牌"
 
 msgid "Note: this deck cannot be uploaded to ArkhamDB because it contains fan-made/preview content."
-msgstr "注意：这个牌组含有非官方卡牌，因此不能上传到ArkhamDB。"
+msgstr "注意：这个牌组含有非官方内容或预览版内容，因此不能上传到ArkhamDB。"
 
 msgid ""
 "Sorry, this deck cannot be uploaded to ArkhamDB because it contains fan-made/preview content that ArkhamDB does not recognize.\n"
@@ -5290,13 +5276,13 @@ msgid "This card has not yet been released, and cannot be included in ArkhamDB d
 msgstr "这张卡牌还未发布，暂时不能加入到ArkhamDB牌组中。"
 
 msgid "Recomputing deck changes..."
-msgstr ""
+msgstr "正在重新计算牌组变化……"
 
 msgid "Grants access to previewed player cards"
 msgstr "授予预览玩家卡的权限"
 
 msgid "Key"
-msgstr "密钥"
+msgstr "钥匙"
 
 msgid "Taboo Set"
 msgstr "禁卡表"
@@ -5316,9 +5302,12 @@ msgid ""
 "\n"
 "If you would like to delete your account, please contact the webmaster of ArkhamDB at arkhamdb@kamalisk.com"
 msgstr ""
+"ArkhamDB是第三方网站，与ArkhamCards无任何关联。本应用仅支持您登录已有的ArkhamDB账号。\n"
+"\n"
+"若您希望注销账号，请通过邮箱arkhamdb@kamalisk.com联系ArkhamDB的网站管理员"
 
 msgid "Requeset Account Deletion"
-msgstr ""
+msgstr "申请注销账户"
 
 msgid "Delete Account"
 msgstr "删除帐户"
@@ -5336,7 +5325,7 @@ msgid "Claim previous rewards"
 msgstr "取得之前的奖励"
 
 msgid "Apply changes from last completed scenario or interlude"
-msgstr "套用上一场已完成冒险或幕间故事的变更"
+msgstr "应用上一场已完成冒险或幕间故事的更改"
 
 msgid "This is a side-story location."
 msgstr "这是一个支线剧情地点。"
@@ -5362,7 +5351,7 @@ msgid "This includes the cost of experience cost of playing the side-story."
 msgstr "这包括进行支线剧情所需花费经验。"
 
 msgid "This deck is owned by another player. You can record the changes now and they will be given an opportunity to save them to their deck when they next open the app."
-msgstr "这副牌组属放另一位玩家。你可以现在记录升级，他们下次使用APP时可以选择保存对他们牌组的变更。"
+msgstr "这副牌组属放另一位玩家。你可以现在记录升级，他们下次使用APP时可以选择保存对他们牌组的更改。"
 
 msgid "Time Passed"
 msgstr "经过的时间"
@@ -5431,7 +5420,7 @@ msgid ""
 msgstr ""
 "支线剧情是一种可以在《诡镇奇谈：卡牌版》的剧本中任意两场冒险之间进行的冒险。\n"
 "- 因为你正在进行《绯红密钥》剧本，支线剧情的费用改为使用<b>时间</b>，而不是经验值。\n"
-"- 进行支线剧情得到的弱点、创伤、经验值与奖励，在剩余的剧本中会跟著调查员。\n"
+"- 进行支线剧情得到的弱点、创伤、经验值与奖励，在剩余的剧本中会跟着调查员。\n"
 "- 每个剧本中，每个支线剧情只能进行一次。"
 
 #, javascript-format
@@ -5496,10 +5485,10 @@ msgid "Unlocked Locations"
 msgstr "未解锁地点"
 
 msgid "Each investigator who is the bearer of 1 or more key attaches those keys to their investigator card:"
-msgstr "每位是1个或更多密钥的承受者的调查员将密钥叠加到其调查员卡："
+msgstr "每个持有至少 1 把钥匙的调查员，将这些钥匙附属到其调查员卡上。"
 
 msgid "Customizable"
-msgstr "特制"
+msgstr "定制"
 
 msgid "0 XP"
 msgstr "0经验"
@@ -5516,9 +5505,9 @@ msgid ""
 "\n"
 "You will need to login again on the Settings tab before you can save changes to this deck."
 msgstr ""
-"你在ArkhamDB的登入已过期。\n"
+"你在ArkhamDB的登录已过期。\n"
 "\n"
-"你需要在设定页面再次登入，才能储存这个牌组的修改。"
+"你需要在设定页面再次登录，才能保存这个牌组的更改。"
 
 msgid "Edit deck tags"
 msgstr "编辑牌组标签"
@@ -5544,14 +5533,13 @@ msgstr "标签"
 #, javascript-format
 msgid "${ scenarioName }: Visit ${ attempt }"
 msgid_plural "${ scenarioName }: Visit ${ attempt }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "${ scenarioName }: 第${ attempt }次访问"
 
 msgid "Search english card names"
-msgstr "搜寻英文卡牌名称"
+msgstr "搜索英文卡牌名称"
 
 msgid "Include english results when searching"
-msgstr "搜寻时包含英文的结果"
+msgstr "搜索时包含英文的结果"
 
 #, javascript-format
 msgid "${ xp } XP"
@@ -5559,7 +5547,7 @@ msgid_plural "${ xp } XP"
 msgstr[0] "${ xp }点经验"
 
 msgid "This app is made possible by the continued support of our fans on Patreon and the Mythos Busters podcast."
-msgstr ""
+msgstr "这款应用得以问世，离不开我们在Patreon平台上的粉丝以及Mythos Busters播客节目的持续支持。"
 
 msgid "Travel here without stopping"
 msgstr "旅行到这里但不停留"
@@ -5575,7 +5563,7 @@ msgid_plural "Mark ${ time } <b>time</b> as the cell travels from ${ departCityN
 msgstr[0] "在去其他地方的旅途中从${ departCityName }旅行到${ arriveCityName }，标记${ time }<b>时间</b>。"
 
 msgid "You cannot have more than 5 cards that are not Seeker, Neutral, or Paradox traited."
-msgstr "你不能加入超过5张不是探求者、中立或悖论属性的卡牌。"
+msgstr "你不能加入超过5张不是探求者、中立或悖论特性的卡牌。"
 
 msgid "Min"
 msgstr "最低"
@@ -5624,7 +5612,7 @@ msgid "You must have at least 7 cards from each class"
 msgstr "你必须拥有每个职阶至少7张卡牌"
 
 msgid "More off-class card than the number of weaknesses in your deck and bonded cards."
-msgstr ""
+msgstr "跨职阶卡牌数量多于与你牌组中的弱点牌与绑定牌数量之和。"
 
 msgid "Concealed"
 msgstr "隐蔽"
@@ -5646,31 +5634,31 @@ msgid "Recent token history"
 msgstr "最近标记抽取记录"
 
 msgid "The (Unofficial) Return to the Innsmouth Conspiracy"
-msgstr ""
+msgstr "（非官方）重返印斯茅斯暗潮"
 
 msgid "Return to The Pit of Despair"
-msgstr ""
+msgstr "重返绝望深坑"
 
 msgid "Return to The Vanishing of Elina Harper"
-msgstr ""
+msgstr "重返艾莲娜·哈珀失踪案"
 
 msgid "Return to In Too Deep"
-msgstr ""
+msgstr "重返深陷危局"
 
 msgid "Return to Devil Reef"
-msgstr ""
+msgstr "重返魔鬼礁石"
 
 msgid "Return to Horror in High Gear"
-msgstr ""
+msgstr "重返全速恐惧"
 
 msgid "Return to A Light in the Fog"
-msgstr ""
+msgstr "重返雾中之光"
 
 msgid "Return to The Lair of Dagon"
-msgstr ""
+msgstr "重返达贡巢穴"
 
 msgid "Return to Into the Maelstrom"
-msgstr ""
+msgstr "重返暗潮之下"
 
 msgid "Chained - "
 msgstr "拘束 - "
@@ -5723,10 +5711,10 @@ msgid "No permanents except story and signature permanents"
 msgstr "不能包括剧情或专属以外的永久卡牌"
 
 msgid "You cannot have more than 5 Survivor cards."
-msgstr "你不能加入超过5张求生者卡牌"
+msgstr "你不能加入超过5张求生者卡牌。"
 
 msgid "You cannot have more than 5 Mystic cards."
-msgstr "你不能加入超过5张潜修者卡牌"
+msgstr "你不能加入超过5张潜修者卡牌。"
 
 msgid "The Feast of Hemlock Vale"
 msgstr "毒堇谷盛宴"
@@ -5796,11 +5784,11 @@ msgstr "查看剧本相关说明"
 
 #, javascript-format
 msgid "Q: ${ errata.question }"
-msgstr ""
+msgstr "问：${ errata.question }"
 
 #, javascript-format
 msgid "A: ${ errata.answer }"
-msgstr ""
+msgstr "答：${ errata.answer }"
 
 msgid "Show FAQ"
 msgstr "显示FAQ"
@@ -5812,7 +5800,7 @@ msgid "Note: To avoid spoilers, scenario specific questions and clarifications c
 msgstr "注：为避免剧透，冒险相关问题与说明可以在每一场冒险引导中找到。"
 
 msgid "Rules & FAQ"
-msgstr "Rules & FAQ"
+msgstr "规则和FAQ"
 
 msgid "Day / Time"
 msgstr "日期 / 时刻"
@@ -5854,10 +5842,10 @@ msgid "Clear image cache"
 msgstr "清除图片缓存"
 
 msgid "Unable to create campaign"
-msgstr ""
+msgstr "无法创建剧本"
 
 msgid "Handle is already taken"
-msgstr ""
+msgstr "该用户名已被占用"
 
 msgid "Portents"
 msgstr ""
@@ -5869,44 +5857,46 @@ msgid "Specialist"
 msgstr "专用"
 
 msgid "Enemy-Location"
-msgstr "敌人地点"
+msgstr "敌人-地点"
 
 msgid "Incomplete card database"
-msgstr ""
+msgstr "卡牌数据库不完整"
 
 msgid "New cards available"
-msgstr ""
+msgstr "新增卡牌已上线"
 
 msgid ""
 "Your most recent sync did not complete.\n"
 "\n"
 "When trying again, please keep the app open and in the foreground until it is finished."
 msgstr ""
+"你最近一次同步未完成。\n"
+"\n"
+"再次尝试时，请保持APP处于打开并前台运行状态，直至同步完成。"
 
 #, javascript-format
 msgid "It looks like your app is missing ${ updates.missingCardCount } card."
 msgid_plural "It looks like your app is missing ${ updates.missingCardCount } cards."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "看起来你的应用缺少${ updates.missingCardCount }张卡牌。"
 
 msgid "Some decks may not load fully and campaigns might appear incomplete until this is fixed."
-msgstr ""
+msgstr "有些牌组可能无法完全加载，剧本也可能显示不完整，此问题修复前该情况将持续存在。"
 
 msgid "Download cards"
-msgstr ""
+msgstr "下载卡牌"
 
 msgid "It has been more than a week since you checked for new cards."
-msgstr ""
+msgstr "你已经超过一周没有查看新卡牌了。"
 
 #, javascript-format
 msgid "Chinese (Simplified): ${ simplifiedChineseTranslators }"
-msgstr ""
+msgstr "中文(简体): ${ simplifiedChineseTranslators }"
 
 msgid "Narration"
-msgstr ""
+msgstr "旁白"
 
 msgid "These cards might have been updated, from a new taboo list, or contain minor corrections."
-msgstr ""
+msgstr "这些卡牌可能已根据新的禁卡表进行了更新，或是包含了一些细微的修正内容。"
 
 msgid "Fatigue"
 msgstr ""
@@ -5927,10 +5917,10 @@ msgid "Order of Events"
 msgstr ""
 
 msgid "Ages Unwound"
-msgstr ""
+msgstr "纪元失序"
 
 msgid "Create new deck"
-msgstr ""
+msgstr "创建一个新牌组"
 
 msgid "Timeline"
 msgstr ""
@@ -5951,119 +5941,107 @@ msgid "Stick to the Plan"
 msgstr ""
 
 msgid "Market deck"
-msgstr ""
+msgstr "市场牌堆"
 
 msgid "Branded spell"
 msgstr ""
 
 msgid "Too many selected"
-msgstr ""
+msgstr "已选择过多"
 
 msgid "Each card must be different"
-msgstr ""
+msgstr "每张卡牌必须各不相同"
 
 #, javascript-format
 msgid "Limit of ${ limit } card"
 msgid_plural "Limit of ${ limit } cards"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "卡牌数量上限为${ limit }"
 
 #, javascript-format
 msgid "${ total } of ${ attachment.targetSize }"
-msgstr ""
+msgstr "${ total } / ${ attachment.targetSize }"
 
 msgid "Draft"
-msgstr ""
+msgstr "轮抽"
 
 #, javascript-format
 msgid "Act: ${ count }"
 msgid_plural "Acts: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "场景牌：${ count }"
 
 #, javascript-format
 msgid "Agenda: ${ count }"
 msgid_plural "Agendas: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "密谋牌：${ count }"
 
 #, javascript-format
 msgid "Location: ${ count }"
 msgid_plural "Locations: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "地点牌：${ count }"
 
 #, javascript-format
 msgid "Enemy: ${ count }"
 msgid_plural "Enemies: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "敌人牌：${ count }"
 
 #, javascript-format
 msgid "Enemy-Location: ${ count }"
 msgid_plural "Enemy-Locations: ${ count }"
 msgstr[0] "敌人地点: ${ count }"
-msgstr[1] "敌人地点: ${ count }"
 
 #, javascript-format
 msgid "Treachery: ${ count }"
 msgid_plural "Treacheries: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "诡计牌：${ count }"
 
 #, javascript-format
 msgid "Story: ${ count }"
 msgid_plural "Stories: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "故事牌：${ count }"
 
 #, javascript-format
 msgid "Key: ${ count }"
 msgid_plural "Keys: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "钥匙：${ count }"
 
 #, javascript-format
 msgid "Asset: ${ count }"
 msgid_plural "Assets: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "支援牌：${ count }"
 
 msgid "Scenario reference"
 msgid_plural "Scenario references: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "冒险参考卡"
 
 #, javascript-format
 msgid "Unknown: ${ count }"
 msgid_plural "Unknowns: ${ count }"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "未知：${ count }"
 
 msgid "Campaign required"
-msgstr ""
+msgstr "需要剧本"
 
 msgid "You must select a campaign."
-msgstr ""
+msgstr "你必须选择一个剧本。"
 
 msgid "The Drowned City"
 msgstr "淹灭之城"
 
 msgid "Artifacts Earned"
-msgstr ""
+msgstr "已获得的神器"
 
 msgid "Alien Glyphs"
-msgstr ""
+msgstr "异星符文"
 
 msgid "Locations Explored"
-msgstr ""
+msgstr "已探索地点"
 
 msgid "Task Progress"
-msgstr ""
+msgstr "任务进度"
 
 #, javascript-format
 msgid "Remove ${ investigator.card.name }?"
-msgstr ""
+msgstr "移除${ investigator.card.name }？"
 
 #, javascript-format
 msgid ""
@@ -6071,24 +6049,27 @@ msgid ""
 "\n"
 "Campaign log data associated with them may be lost."
 msgstr ""
+"你确定要将${ investigator.card.name }从该剧本中移除吗？\n"
+"\n"
+"相关的剧本日志数据可能会丢失。"
 
 msgid "Draw random token"
-msgstr ""
+msgstr "随机抽取标记"
 
 msgid "View or edit"
-msgstr ""
+msgstr "查看或编辑"
 
 msgid "View"
-msgstr ""
+msgstr "查看"
 
 msgid "Review chaos bag"
-msgstr ""
+msgstr "检视混沌袋"
 
 msgid "Change lead investigator"
-msgstr ""
+msgstr "改变调查员队长"
 
 msgid "To handle resignation or elimination"
-msgstr ""
+msgstr "处理撤退或被击败事宜"
 
 msgid "Core set"
 msgstr "基础游戏"
@@ -6097,114 +6078,114 @@ msgid "Cycles"
 msgstr "循环"
 
 msgid "Starter decks"
-msgstr ""
+msgstr "起始牌组"
 
 msgid "Fan-made Cycles"
-msgstr ""
+msgstr "非官方循环"
 
 msgid "Legacy"
-msgstr ""
+msgstr "传承"
 
 msgid "Current"
-msgstr ""
+msgstr "当前"
 
 msgid "Limited"
-msgstr ""
+msgstr "限定"
 
 msgid "Custom"
-msgstr ""
+msgstr "自定义"
 
 msgid "Use all cards from any product"
-msgstr ""
+msgstr "使用任意产品中的所有卡牌"
 
 msgid "Use only cards from recent expansions"
-msgstr ""
+msgstr "仅使用最新扩展包中的卡牌"
 
 msgid "Use only cards from your choice of three expansions"
-msgstr ""
+msgstr "仅使用你所选的三个扩展包内卡牌"
 
 msgid "Use a completely custom card pool"
-msgstr ""
+msgstr "使用完全自定义的卡池"
 
 #, javascript-format
 msgid "Custom: ${ selectedPacks.size } packs selected"
-msgstr ""
+msgstr "自定义：已选择 ${ selectedPacks.size } 个扩充包"
 
 msgid "Card pool"
-msgstr ""
+msgstr "卡池"
 
 msgid "This is an optional variant that push players to build their decks creatively using a smaller cardpool."
-msgstr ""
+msgstr "这是一种可选变体，它促使玩家利用规模更小的卡牌池，以富有创意的方式构筑自己的牌组。"
 
 msgid "Select packs"
-msgstr ""
+msgstr "选择扩充包"
 
 msgid "Choose a core set and three expansions to use for this limited pool."
-msgstr ""
+msgstr "为该限定卡池选择一套基础游戏及三个扩展包。"
 
 msgid "Choose any number of packs to use for this custom pool."
-msgstr ""
+msgstr "可选择任意数量的扩充包用于此自定义牌池。"
 
 msgid "Limited: Not enough cycles selected"
-msgstr ""
+msgstr "限制：所选循环数量不足"
 
 msgid "Limited: Too many cycles selected"
-msgstr ""
+msgstr "限制：所选循环数量过多"
 
 msgid "Limited:"
-msgstr ""
+msgstr "限制："
 
 msgid "Cycles (select 3)"
-msgstr ""
+msgstr "循环（选择3个）"
 
 msgid "When the World Screamed"
 msgstr ""
 
 msgid "Contains cards not in the selected card pool."
-msgstr ""
+msgstr "包含所选卡池之外的卡牌。"
 
 msgid "Card"
-msgstr ""
+msgstr "卡牌"
 
 msgid "Edit Scenario Result"
-msgstr ""
+msgstr "编辑冒险结果"
 
 msgid "Safe Mode"
-msgstr ""
+msgstr "安全模式"
 
 msgid "Choose Packs"
-msgstr ""
+msgstr "选择扩充包"
 
 msgid "Rule"
-msgstr ""
+msgstr "规则"
 
 msgid "Card Upgrade"
-msgstr ""
+msgstr "卡牌升级"
 
 msgid "Contains cards that are not in the selected card pool."
-msgstr ""
+msgstr "包含所选卡池之外的卡牌。"
 
 msgid "Select"
-msgstr ""
+msgstr "选择"
 
 msgid "Card Image"
-msgstr ""
+msgstr "卡牌图片"
 
 msgid "Taboos"
-msgstr ""
+msgstr "禁卡表"
 
 msgid "Edit Name"
-msgstr ""
+msgstr "编辑名称"
 
 msgid "Scenario results"
-msgstr ""
+msgstr "冒险结果"
 
 msgid "Location Setup"
-msgstr ""
+msgstr "地点设置"
 
 #, javascript-format
 msgid "Fan-Made Challenge Scenario by ${ scenario.custom.creator }"
-msgstr ""
+msgstr "由${ scenario.custom.creator }制作的非官方挑战冒险"
 
 #. fallback for playerCard only
 #, javascript-format
@@ -6212,7 +6193,7 @@ msgid "Experience cost: ${ xpCost } for decks that include ${ investigator.name 
 msgstr "经验花费: 牌组包括${ investigator.name }的玩家必须花费${ xpCost }经验，其他调查员则必须花费${ challengeDiscountCost }经验"
 
 msgid "You must have at least 6 cards from each faction."
-msgstr ""
+msgstr "每个职阶的卡牌数量至少为6张。"
 
 #, javascript-format
 msgid ""
@@ -6222,72 +6203,234 @@ msgid ""
 "\n"
 "This will use about 25mb of storage."
 msgstr ""
+"是否要从ArkhamDB下载更新后的卡牌，以适配你手机的首选语言（${lang}）？\n"
+"\n"
+"你可以在设置中更改此应用的语言偏好设置。\n"
+"\n"
+"此操作将占用约25MB的存储空间。"
 
 msgid "Head"
 msgstr "头部"
 
 #, javascript-format
 msgid "Cost: ${ _card.cost }"
-msgstr ""
+msgstr "费用： ${ _card.cost }"
 
 msgid "Select version"
-msgstr ""
+msgstr "选择版本"
 
 msgid "Alternate version"
-msgstr ""
+msgstr "平行版本"
 
 #. Remove "Investigator Expansion" from pack name
 msgid "Investigator Expansion"
-msgstr ""
+msgstr "调查员扩展"
 
 msgid "Alternate versions"
-msgstr ""
+msgstr "平行版本"
 
 msgid "View on arkham.build"
-msgstr ""
+msgstr "在arkham.build上查看"
 
 msgid "Brethren of Ash"
-msgstr ""
+msgstr "灰烬同袍会"
 
 msgid "Spreading Flames"
-msgstr ""
+msgstr "烈火渐起"
 
 msgid "Smoke and Mirrors"
-msgstr ""
+msgstr "迷烟重重"
 
 msgid "Queen of Ash"
-msgstr ""
+msgstr "灰烬女王"
 
 msgid "Core (2026)"
 msgstr "基础（2026）"
 
 msgid "Investigator Decks"
-msgstr ""
+msgstr "调查员牌组"
 
 msgid "Tap to view"
-msgstr ""
+msgstr "点击查看"
 
 msgid "Investigator decks"
-msgstr ""
-
-msgid "Recent releases"
-msgstr ""
-
-msgid "None released yet"
-msgstr ""
+msgstr "调查员牌组"
 
 msgid "Chapter 1"
-msgstr ""
+msgstr "第一季"
 
 msgid "Chapter 2"
-msgstr ""
+msgstr "第二季"
 
 msgid "This draft uses the deck's selected card pool."
+msgstr "此轮抽使用该牌组选定的卡牌池。"
+
+msgid "Fan-Made"
+msgstr ""
+
+msgid "Blood"
+msgstr ""
+
+msgid "Too many off-class cards for Collector"
+msgstr ""
+
+msgid "Sign in with Patreon?"
+msgstr ""
+
+msgid "Audio narration is available to patrons of ArkhamCards or Mythos Busters on Patreon."
+msgstr ""
+
+msgid "Hide collector cards"
+msgstr ""
+
+msgid "Children of Blood"
+msgstr ""
+
+msgid "River of Blood"
+msgstr ""
+
+msgid "New Horizons"
+msgstr ""
+
+msgid "Friends in Low Places"
+msgstr ""
+
+msgid "Blood Money"
+msgstr ""
+
+msgid "Small Campaign Expansions"
+msgstr ""
+
+msgid "Use all cards from Chapter 1 products"
+msgstr ""
+
+msgid "Use all cards from Chapter 2 products"
+msgstr ""
+
+msgid "Revised Core Set"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+msgid "Circus Ex Mortis"
+msgstr ""
+
+msgid "Custom Content"
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid ""
+"Looks like you are trying to undo a deck upgrade.\n"
+"\n"
+"Note that the app will NOT delete your latest deck upgrade from arkham.build, so your deck will still have the earlier changes applied.\n"
+"\n"
+"You can view the deck and delete the most recent 'upgrade' to put things back the way they were."
+msgstr ""
+
+msgid "Deck Services"
+msgstr ""
+
+msgid "You will need to sign in again to sync decks with arkham.build."
+msgstr ""
+
+msgid "arkham.build"
+msgstr ""
+
+msgid "Hide arkham.build decks"
+msgstr ""
+
+msgid ""
+"Your arkham.build login has expired.\n"
+"\n"
+"You will need to login again on the Settings tab before you can save changes to this deck."
+msgstr ""
+
+msgid ""
+"We are having trouble saving to arkham.build.\n"
+"\n"
+"If the problem persists, please try to reauthorize."
+msgstr ""
+
+msgid "Create on arkham.build"
+msgstr ""
+
+msgid "Sign in to arkham.build"
+msgstr ""
+
+msgid "Create and sync decks online"
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you seem to be logged into a different arkham.build account? If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid "This appears to be one of your decks from arkham.build, however you are not currently logged in. If you wish to make edits, please login through the app settings."
+msgstr ""
+
+msgid ""
+"It looks like you deleted this deck from arkham.build.\n"
+"\n"
+"If it was part of a campaign you can add the same investigator back to restore your campaign data."
+msgstr ""
+
+msgid "Please save any local edits to this deck before sharing to arkham.build"
+msgstr ""
+
+msgid ""
+"This deck contains next/previous versions with upgrades, so we cannot upload it to arkham.build at this time.\n"
+"\n"
+"If you would like to upload it, you can use Clone to upload a clone of the current deck."
+msgstr ""
+
+msgid ""
+"arkham.build is a deck building site where you can manage and share decks with others, including decks with fan-made content.\n"
+"\n"
+"Sign in to access your decks or share decks you have created with others."
+msgstr ""
+
+msgid "Upload to arkham.build"
+msgstr ""
+
+msgid ""
+"You can upload your deck to arkham.build to share with others.\n"
+"\n"
+"After doing this you will need network access to make changes to the deck."
+msgstr ""
+
+#, javascript-format
+msgid "Deck #${ publicDeckId }"
+msgstr ""
+
+msgid ""
+"This deck contains new cards that the app hasn't seen before.\n"
+"\n"
+"Please go to the 'Settings' tab and choose 'Check for card updates.'\n"
+"\n"
+"When it is finished, you can try to load the deck again."
+msgstr ""
+
+msgid "Destinies"
+msgstr ""
+
+msgid "Vices"
+msgstr ""
+
+msgid ""
+"Are you sure you want to remove this deck from the campaign?\n"
+"\n"
+"The deck will remain on arkham.build."
 msgstr ""
 
 msgctxt "investigator"
 msgid "Custom"
-msgstr "自订"
+msgstr "自定义"
 
 msgctxt "trait"
 msgid "???"
@@ -6847,7 +6990,7 @@ msgstr "山脉"
 
 msgctxt "trait"
 msgid "Mutated"
-msgstr "突变"
+msgstr "变异"
 
 msgctxt "trait"
 msgid "Mystery"
@@ -7619,7 +7762,7 @@ msgstr ""
 
 msgctxt "trait"
 msgid "Saga"
-msgstr ""
+msgstr "萨迦"
 
 msgctxt "trait"
 msgid "Shadow"
@@ -8030,12 +8173,12 @@ msgstr "${ investigator.name }阅读<b>${ sectionName }</b>"
 #, javascript-format
 msgctxt "masculine"
 msgid "If <i>${ card.name }</i> is not listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>不在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>不在剧本日志中的‘${ entry.section }’底下。"
 
 #, javascript-format
 msgctxt "masculine"
 msgid "If <i>${ card.name }</i> is listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>在剧本日志中的‘${ entry.section }’底下。"
 
 #, javascript-format
 msgctxt "masculine"
@@ -8051,11 +8194,11 @@ msgstr[0] "由于${ list }之中没有${ supplyName }，玩家必须阅读<b>${ 
 
 msgctxt "masculine"
 msgid "Killed"
-msgstr ""
+msgstr "阵亡"
 
 msgctxt "masculine"
 msgid "Insane"
-msgstr ""
+msgstr "发疯"
 
 #, javascript-format
 msgctxt "feminine"
@@ -8130,12 +8273,12 @@ msgstr "${ investigator.name }阅读<b>${ sectionName }</b>"
 #, javascript-format
 msgctxt "feminine"
 msgid "If <i>${ card.name }</i> is not listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>不在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>不在剧本日志中的‘${ entry.section }’底下。"
 
 #, javascript-format
 msgctxt "feminine"
 msgid "If <i>${ card.name }</i> is listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>在剧本日志中的‘${ entry.section }’底下。"
 
 msgctxt "feminine"
 msgid "Physical trauma"
@@ -8163,11 +8306,11 @@ msgstr[0] "由于${ list }之中没有${ supplyName }，玩家必须阅读<b>${ 
 
 msgctxt "feminine"
 msgid "Killed"
-msgstr ""
+msgstr "阵亡"
 
 msgctxt "feminine"
 msgid "Insane"
-msgstr ""
+msgstr "发疯"
 
 #, javascript-format
 msgctxt "nonbinary"
@@ -8242,12 +8385,12 @@ msgstr "${ investigator.name }阅读<b>${ sectionName }</b>"
 #, javascript-format
 msgctxt "nonbinary"
 msgid "If <i>${ card.name }</i> is not listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>不在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>不在剧本日志中的‘${ entry.section }’底下。"
 
 #, javascript-format
 msgctxt "nonbinary"
 msgid "If <i>${ card.name }</i> is listed under ‘${ entry.section }’ in your Campaign Log."
-msgstr "如果<i>${ card.name }</i>在冒险日志中的‘${ entry.section }’底下。"
+msgstr "如果<i>${ card.name }</i>在剧本日志中的‘${ entry.section }’底下。"
 
 msgctxt "nonbinary"
 msgid "Physical trauma"
@@ -8263,11 +8406,11 @@ msgstr "被击败"
 
 msgctxt "nonbinary"
 msgid "Killed"
-msgstr ""
+msgstr "阵亡"
 
 msgctxt "nonbinary"
 msgid "Insane"
-msgstr ""
+msgstr "发疯"
 
 msgctxt "Traits"
 msgid "All"
@@ -8279,19 +8422,19 @@ msgstr "非官方卡牌 + 狗镇奇谈"
 
 msgctxt "releaseNotes"
 msgid "Starting with this release, there is a new setting to unlock some 'unofficial' content when searching for cards and building decks. While fan-made campaigns have been available for some time, the cards associated with them have not been searchable. To start, this includes the cards released as part of the <i>Barkham Horror</i> promotional set, as well as the excellent <i>Alice in Wonderland</i> campaign by The Beard."
-msgstr "从这个版本开始，有一个新设置可以在搜寻卡牌和构建牌组时解锁一些“非官方”内容。虽然非官方剧本的支援已经有一段时间了，但与之相关的卡片还无法搜寻。作为开始，首先会加入 《狗镇奇谈》推广扩充之中的卡牌，以及The Beard杰出的《诡境梦游》剧本之中的卡牌。"
+msgstr "从这个版本开始，有一个新设置可以在搜索卡牌和构建牌组时解锁一些“非官方”内容。虽然对非官方剧本的支持已经有一段时间了，但与之相关的卡牌还无法搜索。作为开始，首先会加入 《狗镇奇谈》推广扩充之中的卡牌，以及The Beard杰出的《诡境梦游》剧本之中的卡牌。"
 
 msgctxt "releaseNotes"
 msgid "- To enable this feature, simply check the box for <b>Show Fan-made cards</b> under <i>Settings</i>. If you aren't interested in fan-made content, you don't have to change anything, by default you won't see these cards in the app."
-msgstr "- 要启用此功能，只需勾选<i>设置</i>底下的<b>显示非官方卡牌</b>。如果你对非官方制作的内容不感兴趣，则无需更改任何设定，默认情况下你不会在APP中看到这些卡片。"
+msgstr "- 要启用此功能，只需勾选<i>设置</i>底下的<b>显示非官方卡牌</b>。如果你对非官方制作的内容不感兴趣，则无需更改任何设定，默认情况下你不会在APP中看到这些卡牌。"
 
 msgctxt "releaseNotes"
 msgid "- Decks containing 'fan-made' cards (including <i>Barkham Horror</i>), cannot be uploaded or saved to ArkhamDB. When editing an ArkhamDB deck, these custom cards will be hidden."
-msgstr "- 含有“非官方”卡牌（包括《狗镇奇谈》）的牌组不能上传或保存到ArkhamDB。编辑ArkhamDB的牌组时，这些自定义卡片将被隐藏。"
+msgstr "- 含有“非官方”卡牌（包括《狗镇奇谈》）的牌组不能上传或保存到ArkhamDB。编辑ArkhamDB的牌组时，这些自定义卡牌将被隐藏。"
 
 msgctxt "releaseNotes"
 msgid "- Fan-made cards are shown with a small watermark icon indicating what set they came from, so you can tell they are unofficial."
-msgstr "- 非官方卡片带有一个小的浮水印图标，标示它们来自哪个系列，因此你可以分辨出它们是非官方的内容。"
+msgstr "- 非官方卡牌带有一个小型水印图标，用以标注它们的所属系列，你可以借此分辨出它们是非官方内容。"
 
 msgctxt "releaseNotes"
 msgid "Have some fan-made content you'd like to see in the app, let me know at [arkhamcards@gmail.com](mailto:arkhamcards@gmail.com)."
@@ -8303,7 +8446,7 @@ msgstr "剧本分享功能发布！"
 
 msgctxt "releaseNotes"
 msgid "At long last, the ability to share campaigns has been released on both iOS and Android! This has been one of the most requested features from the start, but as it required a completely new set of servers to be written (and paid for), it took me some time to get it right. You can of course continue using the app exactly as it is, but if you find yourself using multiple devices or want to share an in-progress campaign with friends so everyone can collaborate on it, this is the feature for you."
-msgstr "终于，分享剧本的功能已经在 iOS和Android上发布了！这是自始至终就有最多人要求的功能之一，但由于它需要编写一组全新的伺服器(而且要付费)，所以我花了一些时间才完成。当然你可以照原本的方式继续使用此APP，但如果你想要使用多个装置或想与朋友分享进行中的剧本，以便每个人都可以协作，这就是你需要的功能。"
+msgstr "终于，分享剧本的功能已经在 iOS和Android上发布了！这是自始至终就有最多人要求的功能之一，但由于它需要编写一组全新的伺服器(而且要付费)，所以我花了一些时间才完成。当然你可以照原本的方式继续使用此APP，但如果你想要使用多个设备或想与朋友分享进行中的剧本，以便每个人都可以协作，这就是你需要的功能。"
 
 msgctxt "releaseNotes"
 msgid "- First sign up for an <b>Arkham Cards</b> account via the <i>Settings</i> tab, to unlock these features. Don't forget to set your handle so your friends can find you on the app."
@@ -8311,7 +8454,7 @@ msgstr "- 首先在<i>设置</i>页面注册一个<b>Arkham Cards</b>帐户，�
 
 msgctxt "releaseNotes"
 msgid "- On the main screen of every campaign (or when creating a new one), there is a new option to 'Upload' the campaign to the cloud. This will cause the campaign to be synced between all of your devices."
-msgstr "- 在每个剧本的主画面上(或创建新剧本时)，有一个新选项可将活动“上传”到云端。这将使剧本在你的所有装置之间同步。"
+msgstr "- 在每个剧本的主画面上(或创建新剧本时)，有一个新选项可将活动“上传”到云端。这将使剧本在你的所有设备之间同步。"
 
 msgctxt "releaseNotes"
 msgid "- After uploading the campaign, you'll find a new option on the campaign to <b>Edit players</b>. Simply select your friends and the campaign will pop up in their app as well."
@@ -8319,15 +8462,15 @@ msgstr "- 在上传剧本资料后，你会在剧本页面找到一个新选项�
 
 msgctxt "releaseNotes"
 msgid "- Then just use the campaign as normal -- decisions and changes that you make will be synced automatically with everyone, including the chaos bag."
-msgstr "- 然后，如往常一样使用该剧本——你所做的决定和变更将自动与所有人同步，包括混乱袋。"
+msgstr "- 然后，如往常一样使用该剧本——你所做的决定和更改将自动与所有人同步，包括混乱袋。"
 
 msgctxt "releaseNotes"
 msgid "- If someone else saves your deck for you at the end of a scenario, you'll need to open the campaign to <b>Claim the previous scneario's XP</b> for yourself."
-msgstr "- 如果其他人在冒险结束时替你储存牌组，你需要自己打开剧本页面以<b>取得前一场冒险的经验</b>。"
+msgstr "- 如果其他人在冒险结束时替你保存牌组，你需要自己打开剧本页面以<b>取得前一场冒险的经验</b>。"
 
 msgctxt "releaseNotes"
 msgid "If you like to make changes to your decks on ArkhamDB as well as in the app, just pop open the app and make sure you see your latest deck updates there. After opening the app it should remain in sync, but if you use the app infrequently the ArkhamDB login might expire and need to be authorized."
-msgstr "如果你想在ArkhamDB和APP中更改您的套牌，只需打开APP，确定你在看到的是最新更新的牌组。打开APP后，它应该会保持同步，但如果你不经常使用此APP，ArkhamDB的登入可能会过期并需要重新授权。"
+msgstr "如果你想在ArkhamDB和APP中更改您的套牌，只需打开APP，确定你在看到的是最新更新的牌组。打开APP后，它应该会保持同步，但如果你不经常使用此APP，ArkhamDB的登录可能会过期并需要重新授权。"
 
 msgctxt "releaseNotes"
 msgid "Find overlap between decks"
@@ -8335,7 +8478,7 @@ msgstr "找出牌组之间的重复"
 
 msgctxt "releaseNotes"
 msgid "If you build decks for multiple players from a single card collection, this release is for you. By adding the decks to a shared campaign, the app will calculate which cards are included in too many decks (based on your collection)."
-msgstr "如果你在某个卡牌收藏中为多位玩家构建牌组，则此更新能解决你的问题。借由将牌组加入到共享剧本中，此APP能够计算出哪些卡片出现在太多牌组中(根据你的收藏)。"
+msgstr "如果你在某个卡牌收藏中为多位玩家构建牌组，则此更新能解决你的问题。借由将牌组加入到共享剧本中，此APP能够计算出哪些卡牌出现在太多牌组中(根据你的收藏)。"
 
 msgctxt "releaseNotes"
 msgid "If the deck has been added to a campaign, you'll also see this on the bottom of each deck in that campaign."
@@ -8343,7 +8486,7 @@ msgstr "如果牌组已加入到剧本中，你也能在该剧本中每个牌组
 
 msgctxt "releaseNotes"
 msgid "Edge of the Earth campaign is now out"
-msgstr "暗与地球之界剧本释出"
+msgstr "暗与地球之界剧本已上线"
 
 msgctxt "releaseNotes"
 msgid "The full setup instructions for Edge of the Earth campaigns are now available in the app! This was the largest single drop of campaign content in the history of the game and a large group of volunteers helped prepare the story text so I could focus on the new mechanics to get this out as close to release date as possible."
@@ -8387,7 +8530,7 @@ msgstr "在下方，你还可以看到根据当前混乱袋内容，抽到[bless
 
 msgctxt "releaseNotes"
 msgid "Support for fan-made campaigns"
-msgstr "支援非官方剧本"
+msgstr "支持非官方剧本"
 
 msgctxt "releaseNotes"
 msgid "Did you know that this game has a thriving community of homebrew content creators? Well it does, and starting today, you'll start to find some of these campaigns and side-scenarios in the app."
@@ -8451,7 +8594,7 @@ msgstr "混乱的究极试炼"
 
 msgctxt "releaseNotes"
 msgid "The app now supports building random decks following the steps set out by the optional 'Ultimatum of Chaos' rule. When constructing a new deck, a new option lets you choose a 'special deck', which can be used to either create the FFG suggested starter deck or a fully randomly generated one."
-msgstr "此APP现在支援(可选的)“混乱的究极试炼”规则，按照规定的步骤构建随机牌组。在构建新牌组时，一个新选项可让你选择“特殊套牌”，可用来构建FFG建议的入门套牌或完全随机生成的套牌。"
+msgstr "此APP现在支持(可选的)“混乱的究极试炼”规则，按照规定的步骤构建随机牌组。在构建新牌组时，一个新选项可让你选择“特殊套牌”，可用来构建FFG建议的入门套牌或完全随机生成的套牌。"
 
 msgctxt "releaseNotes"
 msgid "- The app will use your defined collection to try to generate the deck."
@@ -8459,11 +8602,11 @@ msgstr "- 此APP将使用你定义的收藏来尝试生成牌组。"
 
 msgctxt "releaseNotes"
 msgid "- Support the deckbuilding focused permanents included in the Edge of the Earth Investigator expansion (Underworld Support/Forced Learning)."
-msgstr "- 支援构建牌组用的永久卡(地下支持/强制学习)(包含在暗与地球之界调查员扩充包)。"
+msgstr "- 支持构建牌组用的永久卡(地下支持/强制学习)(包含在暗与地球之界调查员扩展包)。"
 
 msgctxt "releaseNotes"
 msgid "- Shows the deck before you actully save it, so you can re-roll if it produced something particularly unviable."
-msgstr "- 在实际储存之前，显示牌组，因此如果产生了特别不可行的东西，你可以重骰。"
+msgstr "- 在实际保存之前，显示牌组，因此如果产生了特别不可行的东西，你可以重骰。"
 
 msgctxt "releaseNotes"
 msgid "Note: You might need to refresh the cards once (using <b>Check for card updates</b>)."
@@ -8471,11 +8614,11 @@ msgstr "注意：你可能需要重新读取一次卡牌资料(使用<b>检查�
 
 msgctxt "releaseNotes"
 msgid "Settings synchronization"
-msgstr "设置档同步"
+msgstr "设置同步"
 
 msgctxt "releaseNotes"
 msgid "Good news for players who use Arkham Cards with more than one device, if you sign into your Arkham Cards account your settings will now sync between devices automatically!"
-msgstr "好消息！在超过一个装置上使用Arkham Cards APP的玩家们，如果你登入Arkham Cards的帐户，你的设置资料现在会自动在所有装置之间同步了！"
+msgstr "好消息！在超过一个设备上使用Arkham Cards APP的玩家们，如果你登录Arkham Cards的帐户，你的设置资料现在会自动在所有设备之间同步了！"
 
 msgctxt "releaseNotes"
 msgid "- This includes your collection + spoiler settings, as well as many general app preferences."
@@ -8483,7 +8626,7 @@ msgstr "- 包括你的收藏 + 防据透设定，以及其他的app偏好设定�
 
 msgctxt "releaseNotes"
 msgid "I've had some reports of slower performance on some devices, and have a new <i>\"Low Memory Mode\"</i> setting to try out."
-msgstr "我收到一些在某些装置上效能降低的报告，因此尝试新增了<i>“低记忆体模式”</i>的设定。"
+msgstr "我收到一些在某些设备上效能降低的报告，因此尝试新增了<i>“低内存模式”</i>的设定。"
 
 msgctxt "releaseNotes"
 msgid "- If you've been experiencing slow app behavior in anyway, please try it out."
@@ -8495,7 +8638,7 @@ msgstr "- 如果你尝试了，请寄封email给我，寄到arkhamcards@gmail.co
 
 msgctxt "releaseNotes"
 msgid "BTW, support for the newly announced mechanic from The Scarlet Keys is in the works, so stay tuned."
-msgstr "顺带一提，在绯红密钥中最新发表的新机制的支援已经在开发中了，敬请期待。"
+msgstr "顺带一提，在绯红密钥中最新发表的新机制的支持已经在开发中了，敬请期待。"
 
 msgctxt "releaseNotes"
 msgid "Cyclopean Foundations"
@@ -8523,7 +8666,7 @@ msgstr "这次更新提供更快速的卡牌预览。"
 
 msgctxt "releaseNotes"
 msgid "- Includes the previewed <b>Customizable</b> cards from The Scarlet Keys investigator expansion."
-msgstr "- 包括能预览绯红密钥调查员扩展之中的<b>Customizable</b>卡牌。"
+msgstr "- 包括能预览绯红密钥调查员扩展之中的<b>定制</b>卡牌。"
 
 msgctxt "releaseNotes"
 msgid "- In order to maintain compatibility with ArkhamDB, these cards are not shown by default. You can opt into them by enabling the <b>Show Fan-made cards</b> under <i>Settings</i>."
@@ -8535,7 +8678,7 @@ msgstr "绯红密钥剧本"
 
 msgctxt "releaseNotes"
 msgid "This release adds support for the newly released Scarlet Keys campaign expansion."
-msgstr "这次更新增加了对新发售的绯红密钥剧本扩展的支援"
+msgstr "这次更新增加了对新发售的绯红密钥剧本扩展的支持"
 
 msgctxt "releaseNotes"
 msgid "- As you may know (or will soon find out), this is by far the most ambitious campaign we've ever seen in Arkham. I've done my best to handle the new features as faithfully as I can in the app, and am pretty pleased with the implementation."
@@ -8559,7 +8702,7 @@ msgstr "毒堇谷盛宴剧本"
 
 msgctxt "releaseNotes"
 msgid "This release adds support for the newly released Feast of Hemlock Vale campaign expansion."
-msgstr "这次更新新增支援新发布毒堇谷盛宴剧本扩展。"
+msgstr "这次更新新增支持新发布毒堇谷盛宴剧本扩展。"
 
 msgctxt "releaseNotes"
 msgid "- I've done my best to test the corners of this campaign, but it is quite possible there will be some mistakes or bugs in the implementation still. If you find any please let me know at [arkhamcards@gmail.com](mailto:arkhamcards@gmail.com) and I will work to fix them as quickly as possible."
@@ -8567,7 +8710,7 @@ msgstr "- 我已经尽我所能测试了此剧本中可能遇到的所有状况�
 
 msgctxt "releaseNotes"
 msgid "Also just a friendly plug to upload campaigns and share them with your friends using your Arkham Cards account -- it makes it easier for everyone to keep up with progress while managing their own decks."
-msgstr "此外，您还可以使用您的 Arkham Cards 帐户上传活动并与您的朋友分享，这样大家可以在管理自己的卡组的同时更轻松地跟上进度。"
+msgstr "此外，您还可以使用您的 Arkham Cards 帐户上传活动并与您的朋友分享，这样大家可以在管理自己的牌组的同时更轻松地跟上进度。"
 
 msgctxt "releaseNotes"
 msgid "And as always, many thanks to my many supporters on Patreon -- I appreciate your support which helps keep the servers running."
@@ -8757,13 +8900,12 @@ msgstr[0] "冒险"
 msgctxt "header"
 msgid "Key"
 msgid_plural "Keys"
-msgstr[0] "密钥"
+msgstr[0] "钥匙"
 
 msgctxt "header"
 msgid "Enemy-Location"
 msgid_plural "Enemy-Locations"
 msgstr[0] "敌人地点"
-msgstr[1] "敌人地点"
 
 msgctxt "tags"
 msgid "Add"
@@ -8835,7 +8977,7 @@ msgstr "槽位"
 
 msgctxt "card-chooser"
 msgid "Choose additional"
-msgstr ""
+msgstr "选择额外项"
 
 msgctxt "lead-investigator"
 msgid "Lead"
@@ -8916,7 +9058,7 @@ msgstr "无"
 
 msgctxt "campaign"
 msgid "Custom"
-msgstr "自订"
+msgstr "自定义"
 
 msgctxt "new_campaign_type"
 msgid "Campaigns"
@@ -8928,4 +9070,4 @@ msgstr "独立冒险"
 
 msgctxt "scenario"
 msgid "Custom"
-msgstr "自订"
+msgstr "自定义"

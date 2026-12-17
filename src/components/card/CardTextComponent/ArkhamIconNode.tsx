@@ -52,6 +52,8 @@ const ALL_ICONS = new Set([
   'curse',
   'bless',
   'frost',
+  'blood',
+  'moon',
   'seal_a',
   'seal_b',
   'seal_c',
@@ -145,7 +147,6 @@ export default function ArkhamIconNode(usePingFang: boolean, { colors, fontScale
             fontWeight: '700',
             fontStyle: state.italic && !usePingFang ? 'italic' : 'normal',
             fontSize: 16 * fontScale * sizeScale,
-            lineHeight: 20 * fontScale * sizeScale,
           }}
         >
           { icon_name }

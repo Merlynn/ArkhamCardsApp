@@ -1,6 +1,6 @@
 import React, { useCallback, useContext, useEffect, useMemo, useState, useRef } from 'react';
 import { forEach, map, uniq } from 'lodash';
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import MaterialIcons from '@react-native-vector-icons/material-icons';
 import { Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { AppleButton, appleAuth, appleAuthAndroid } from '@invertase/react-native-apple-authentication';
 import { GoogleSignin, GoogleSigninButton } from '@react-native-google-signin/google-signin';
@@ -126,12 +126,11 @@ async function onAppleButtonPress() {
 
 async function onGoogleButtonPress() {
   await GoogleSignin.hasPlayServices();
-  // Get the users ID token
-  const { idToken } = await GoogleSignin.signIn();
-  // Create a Google credential with the token
-  const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-
-  // Sign-in the user with the credential
+  const response = await GoogleSignin.signIn();
+  if (response.type !== 'success') {
+    throw new Error('Google Sign-In was cancelled');
+  }
+  const googleCredential = auth.GoogleAuthProvider.credential(response.data.idToken);
   return await auth().signInWithCredential(googleCredential);
 }
 

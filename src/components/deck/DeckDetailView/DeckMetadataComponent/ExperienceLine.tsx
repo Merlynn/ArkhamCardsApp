@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function ExperienceLine({ parsedDeck }: Props) {
-  const { colors, typography, fontScale } = useContext(StyleContext);
+  const { colors, typography } = useContext(StyleContext);
   const [xpString, xpDetailString] = useDeckXpStrings(parsedDeck, true);
   const title = (
     <Text style={[typography.smallLabel, typography.italic, typography.dark]}>
@@ -28,7 +28,7 @@ export default function ExperienceLine({ parsedDeck }: Props) {
         { xpString }
       </Text>
       { !!xpDetailString && (
-        <Text style={[typography.small, { color: colors.M, lineHeight: Math.ceil(16 * fontScale) }]}>
+        <Text style={[typography.small, { color: colors.M }]}>
           { ` · ${xpDetailString}` }
         </Text>
       ) }

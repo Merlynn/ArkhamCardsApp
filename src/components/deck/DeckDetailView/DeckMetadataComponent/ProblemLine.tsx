@@ -12,7 +12,7 @@ interface Props {
 }
 
 export default function ProblemLine({ problem }: Props) {
-  const { colors, typography, fontScale } = useContext(StyleContext);
+  const { colors, typography } = useContext(StyleContext);
   if (!problem) {
     return null;
   }
@@ -36,7 +36,7 @@ export default function ProblemLine({ problem }: Props) {
       <Text
         numberOfLines={2}
         ellipsizeMode="tail"
-        style={[typography.small, typography.italic, { color: colors.M, lineHeight: 24 * fontScale }]}
+        style={[typography.small, typography.italic, { color: colors.M }]}
       >
         { DECK_PROBLEM_MESSAGES[problem.reason] }
       </Text>

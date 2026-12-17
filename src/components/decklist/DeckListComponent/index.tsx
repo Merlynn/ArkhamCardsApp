@@ -5,14 +5,14 @@ import {
   Text,
   View,
 } from 'react-native';
-import { find, filter, map, sortBy, partition, flatMap, uniq } from 'lodash';
+import { find, filter, map, sortBy, partition, flatMap, uniqBy } from 'lodash';
 import { t } from 'ttag';
 import { useDispatch } from 'react-redux';
 import { ThunkDispatch } from 'redux-thunk';
 import { Action } from 'redux';
 
 import DeckList from './DeckList';
-import { Campaign } from '@actions/types';
+import { Campaign, isArkhamBuildDeck } from '@actions/types';
 import Card from '@data/types/Card';
 import CollapsibleSearchBox, { SearchOptions } from '@components/core/CollapsibleSearchBox';
 import space, { s, m } from '@styles/space';
@@ -21,7 +21,7 @@ import MiniDeckT from '@data/interfaces/MiniDeckT';
 import LatestDeckT from '@data/interfaces/LatestDeckT';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Toggles, useToggles } from '@components/core/hooks';
-import { localizeTag, TagChicletButton } from '@components/deck/TagChiclet';
+import { localizeTag, TagChicletButton, tagKey } from '@components/deck/TagChiclet';
 import ArkhamButton from '@components/core/ArkhamButton';
 import { useDialog } from '@components/deck/dialogs';
 import useTagPile from '@components/deck/useTagPile';
@@ -65,7 +65,7 @@ function useDeckTagPile(
   }, [syncToggles]);
 
   const [selection, onSelectTag,, setTags] = useToggles({}, delayedSync);
-  const allTags = useMemo(() => uniq(flatMap(deckIds, d => d?.tags || [])), [deckIds]);
+  const allTags = useMemo(() => uniqBy(flatMap(deckIds, d => d?.tags || []), tagKey), [deckIds]);
   const [selectedTags, otherTags] = useMemo(() => {
     const [selected, other] = partition(
       sortBy(allTags, t => localizeTag(t)),
@@ -77,10 +77,10 @@ function useDeckTagPile(
     if (selectedTags.length === 0) {
       return otherTags;
     }
-    const s = new Set(selectedTags);
-    const eligibleDecks = filter(deckIds, d => !!find(d?.tags, t => s.has(t)));
-    const eligibleTags = new Set(flatMap(eligibleDecks, d => d?.tags || []));
-    return filter(otherTags, t => eligibleTags.has(t));
+    const s = new Set(map(selectedTags, tagKey));
+    const eligibleDecks = filter(deckIds, d => !!find(d?.tags, t => s.has(tagKey(t))));
+    const eligibleTags = new Set(map(flatMap(eligibleDecks, d => d?.tags || []), tagKey));
+    return filter(otherTags, t => eligibleTags.has(tagKey(t)));
   }, [selectedTags, otherTags, deckIds]);
   const clear = useCallback(() => setTags({}), [setTags]);
 
@@ -105,7 +105,9 @@ function useDeckTagPile(
       return false;
     } catch (e) {
       if (e.message === 'badAccessToken') {
-        setError(t`Your ArkhamDB login has expired.\n\nYou will need to login again on the Settings tab before you can save changes to this deck.`)
+        setError(isArkhamBuildDeck(editDeck.deck) ?
+          t`Your arkham.build login has expired.\n\nYou will need to login again on the Settings tab before you can save changes to this deck.` :
+          t`Your ArkhamDB login has expired.\n\nYou will need to login again on the Settings tab before you can save changes to this deck.`)
       } else {
         setError(e.message);
       }

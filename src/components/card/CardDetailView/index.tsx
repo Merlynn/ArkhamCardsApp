@@ -25,9 +25,17 @@ import useSingleCard from '../useSingleCard';
 import CardCustomizationOptions from './CardCustomizationOptions';
 import { Customizations, DeckId } from '@actions/types';
 import LanguageContext from '@lib/i18n/LanguageContext';
+import ArkhamCardsAuthContext from '@lib/ArkhamCardsAuthContext';
 import { SimpleDeckEditContextProvider, useAllCardCustomizations, useCardCustomizations, useDeckSlotCount } from '@components/deck/DeckEditContext';
 import { HeaderButtonWithId } from '@components/core/HeaderButton';
 import { getDeckScreenOptions } from '@components/nav/helper';
+
+// arkham.build has a page for every card, so prefer it when the user has signed in there.
+export function cardShareUrl(code: string, arkhamBuild: boolean, arkhamDbDomain: string): string {
+  return arkhamBuild ?
+    `https://arkham.build/card/${code}` :
+    `${arkhamDbDomain}/card/${code}#reviews-header`;
+}
 
 export function rightButtonsForCard(card?: Card, color?: string) {
   const rightButtons = card?.custom() ? [] : [{
@@ -87,6 +95,7 @@ function CardDetailView({
   showSpoilers: propsShowSpoilers,
   tabooSetId: tabooSetIdOverride,
   initialCustomizations,
+  headerBackgroundColor,
 }: Props) {
   const navigation = useNavigation();
   const { backgroundStyle, typography, width } = useContext(StyleContext);
@@ -106,6 +115,7 @@ function CardDetailView({
   }, [navigation, id]);
   const [card, loading] = useSingleCard(id, 'encounter', tabooSetIdOverride);
   const { listSeperator } = useContext(LanguageContext);
+  const { arkhamBuild } = useContext(ArkhamCardsAuthContext);
   const [deckCount] = useDeckSlotCount(id);
   const [customizations, setChoice] = useAllCardCustomizations(initialCustomizations);
   const customizationChoices = useCardCustomizations(card, deckCount, customizations);
@@ -114,7 +124,7 @@ function CardDetailView({
 
   const handleButtonPress = useCallback((buttonId: string) => {
     if (buttonId === 'share') {
-      Linking.openURL(`https://arkhamdb.com/card/${id}#reviews-header`);
+      Linking.openURL(cardShareUrl(id, arkhamBuild, 'https://arkhamdb.com'));
     } else if (buttonId === 'deck') {
       showInvestigatorCards();
     } else if (buttonId === 'faq') {
@@ -124,10 +134,11 @@ function CardDetailView({
     } else if (buttonId === 'investigator') {
       showInvestigators();
     }
-  }, [id, showInvestigatorCards, navigation, customizedCard, showInvestigators]);
+  }, [id, arkhamBuild, showInvestigatorCards, navigation, customizedCard, showInvestigators]);
   useEffect(() => {
     if (customizedCard) {
-      const rightButtons = rightButtonsForCard(customizedCard);
+      const buttonColor = headerBackgroundColor ? 'white' : COLORS.M;
+      const rightButtons = rightButtonsForCard(customizedCard, buttonColor);
       navigation.setOptions({
         headerRight: () => (
           <View style={{ flexDirection: 'row' }}>
@@ -144,7 +155,7 @@ function CardDetailView({
         ),
       });
     }
-  }, [customizedCard, navigation, handleButtonPress]);
+  }, [customizedCard, navigation, handleButtonPress, headerBackgroundColor]);
   if (loading) {
     return <View style={[styles.wrapper, backgroundStyle]} />;
   }
@@ -182,7 +193,7 @@ function CardDetailView({
 
 function CardDetailViewWraper() {
   const route = useRoute<RouteProp<RootStackParamList, 'Card'>>();
-  const { id, back_id, pack_code, showSpoilers, tabooSetId, initialCustomizations, deckId, deckInvestigatorId } = route.params;
+  const { id, back_id, pack_code, showSpoilers, tabooSetId, initialCustomizations, deckId, deckInvestigatorId, headerBackgroundColor } = route.params;
   const navigation = useNavigation();
   const { colors } = useContext(StyleContext);
   const [investigator] = useSingleCard(deckInvestigatorId, 'player');
@@ -202,6 +213,7 @@ function CardDetailViewWraper() {
         showSpoilers={showSpoilers}
         tabooSetId={tabooSetId}
         initialCustomizations={initialCustomizations}
+        headerBackgroundColor={headerBackgroundColor}
       />
     </SimpleDeckEditContextProvider>
   );

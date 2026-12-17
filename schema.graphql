@@ -178,6 +178,7 @@ type all_card {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   restrictions(
     """JSON select path"""
     path: String
@@ -219,6 +220,7 @@ type all_card {
     """JSON select path"""
     path: String
   ): jsonb
+  thumbnail_url: String
 
   """An array relationship"""
   translations(
@@ -260,6 +262,7 @@ type all_card {
   type: card_type_code!
   type_code: card_type_code_enum!
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int!
   victory: Int
@@ -507,6 +510,7 @@ input all_card_bool_exp {
   real_text: String_comparison_exp
   real_traits: String_comparison_exp
   replacement_for: String_comparison_exp
+  reprint_of_code: String_comparison_exp
   restrictions: jsonb_comparison_exp
   sanity: Int_comparison_exp
   shroud: Int_comparison_exp
@@ -528,11 +532,13 @@ input all_card_bool_exp {
   taboo_set_id: Int_comparison_exp
   taboo_xp: Int_comparison_exp
   tags: jsonb_comparison_exp
+  thumbnail_url: String_comparison_exp
   translations: all_card_text_bool_exp
   translations_aggregate: all_card_text_aggregate_bool_exp
   type: card_type_code_bool_exp
   type_code: card_type_code_enum_comparison_exp
   updated_at: timestamptz_comparison_exp
+  uuid: String_comparison_exp
   vengeance: Int_comparison_exp
   version: Int_comparison_exp
   victory: Int_comparison_exp
@@ -552,6 +558,11 @@ enum all_card_constraint {
   unique or primary key constraint on columns "id"
   """
   all_card_pkey
+
+  """
+  unique or primary key constraint on columns "uuid"
+  """
+  all_card_uuid_key
 }
 
 """
@@ -713,6 +724,7 @@ input all_card_insert_input {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   restrictions: jsonb
   sanity: Int
   shroud: Int
@@ -734,10 +746,12 @@ input all_card_insert_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   translations: all_card_text_arr_rel_insert_input
   type: card_type_code_obj_rel_insert_input
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -799,6 +813,7 @@ type all_card_max_fields {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   sanity: Int
   shroud: Int
   signature_for: String
@@ -811,7 +826,9 @@ type all_card_max_fields {
   subtype_code: String
   taboo_set_id: Int
   taboo_xp: Int
+  thumbnail_url: String
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -875,6 +892,7 @@ input all_card_max_order_by {
   real_text: order_by
   real_traits: order_by
   replacement_for: order_by
+  reprint_of_code: order_by
   sanity: order_by
   shroud: order_by
   signature_for: order_by
@@ -887,7 +905,9 @@ input all_card_max_order_by {
   subtype_code: order_by
   taboo_set_id: order_by
   taboo_xp: order_by
+  thumbnail_url: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -949,6 +969,7 @@ type all_card_min_fields {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   sanity: Int
   shroud: Int
   signature_for: String
@@ -961,7 +982,9 @@ type all_card_min_fields {
   subtype_code: String
   taboo_set_id: Int
   taboo_xp: Int
+  thumbnail_url: String
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -1025,6 +1048,7 @@ input all_card_min_order_by {
   real_text: order_by
   real_traits: order_by
   replacement_for: order_by
+  reprint_of_code: order_by
   sanity: order_by
   shroud: order_by
   signature_for: order_by
@@ -1037,7 +1061,9 @@ input all_card_min_order_by {
   subtype_code: order_by
   taboo_set_id: order_by
   taboo_xp: order_by
+  thumbnail_url: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -1152,6 +1178,7 @@ input all_card_order_by {
   real_text: order_by
   real_traits: order_by
   replacement_for: order_by
+  reprint_of_code: order_by
   restrictions: order_by
   sanity: order_by
   shroud: order_by
@@ -1173,10 +1200,12 @@ input all_card_order_by {
   taboo_set_id: order_by
   taboo_xp: order_by
   tags: order_by
+  thumbnail_url: order_by
   translations_aggregate: all_card_text_aggregate_order_by
   type: card_type_code_order_by
   type_code: order_by
   updated_at: order_by
+  uuid: order_by
   vengeance: order_by
   version: order_by
   victory: order_by
@@ -1422,6 +1451,9 @@ enum all_card_select_column {
   replacement_for
 
   """column name"""
+  reprint_of_code
+
+  """column name"""
   restrictions
 
   """column name"""
@@ -1482,10 +1514,16 @@ enum all_card_select_column {
   tags
 
   """column name"""
+  thumbnail_url
+
+  """column name"""
   type_code
 
   """column name"""
   updated_at
+
+  """column name"""
+  uuid
 
   """column name"""
   vengeance
@@ -1688,6 +1726,7 @@ input all_card_set_input {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   restrictions: jsonb
   sanity: Int
   shroud: Int
@@ -1708,8 +1747,10 @@ input all_card_set_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -1993,6 +2034,7 @@ input all_card_stream_cursor_value_input {
   real_text: String
   real_traits: String
   replacement_for: String
+  reprint_of_code: String
   restrictions: jsonb
   sanity: Int
   shroud: Int
@@ -2013,8 +2055,10 @@ input all_card_stream_cursor_value_input {
   taboo_set_id: Int
   taboo_xp: Int
   tags: jsonb
+  thumbnail_url: String
   type_code: card_type_code_enum
   updated_at: timestamptz
+  uuid: String
   vengeance: Int
   version: Int
   victory: Int
@@ -2825,6 +2869,9 @@ enum all_card_update_column {
   replacement_for
 
   """column name"""
+  reprint_of_code
+
+  """column name"""
   restrictions
 
   """column name"""
@@ -2885,10 +2932,16 @@ enum all_card_update_column {
   tags
 
   """column name"""
+  thumbnail_url
+
+  """column name"""
   type_code
 
   """column name"""
   updated_at
+
+  """column name"""
+  uuid
 
   """column name"""
   vengeance
@@ -5584,6 +5637,8 @@ columns and relationships of "campaign_deck"
 """
 type campaign_deck {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -5800,6 +5855,8 @@ input campaign_deck_bool_exp {
   _not: campaign_deck_bool_exp
   _or: [campaign_deck_bool_exp!]
   archived: Boolean_comparison_exp
+  arkhambuild_id: String_comparison_exp
+  arkhambuild_user: String_comparison_exp
   arkhamdb_id: Int_comparison_exp
   arkhamdb_user: Int_comparison_exp
   base: Boolean_comparison_exp
@@ -5827,6 +5884,11 @@ input campaign_deck_bool_exp {
 unique or primary key constraints on table "campaign_deck"
 """
 enum campaign_deck_constraint {
+  """
+  unique or primary key constraint on columns "arkhambuild_id", "campaign_id"
+  """
+  campaign_deck_arkhambuild_id_campaign_id_key
+
   """
   unique or primary key constraint on columns "arkhamdb_id", "campaign_id"
   """
@@ -5881,6 +5943,8 @@ input type for inserting data into table "campaign_deck"
 """
 input campaign_deck_insert_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -5904,6 +5968,8 @@ input campaign_deck_insert_input {
 
 """aggregate max on columns"""
 type campaign_deck_max_fields {
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   campaign_id: Int
@@ -5920,6 +5986,8 @@ type campaign_deck_max_fields {
 order by max() on columns of table "campaign_deck"
 """
 input campaign_deck_max_order_by {
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   campaign_id: order_by
@@ -5934,6 +6002,8 @@ input campaign_deck_max_order_by {
 
 """aggregate min on columns"""
 type campaign_deck_min_fields {
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   campaign_id: Int
@@ -5950,6 +6020,8 @@ type campaign_deck_min_fields {
 order by min() on columns of table "campaign_deck"
 """
 input campaign_deck_min_order_by {
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   campaign_id: order_by
@@ -5995,6 +6067,8 @@ input campaign_deck_on_conflict {
 """Ordering options when selecting data from "campaign_deck"."""
 input campaign_deck_order_by {
   archived: order_by
+  arkhambuild_id: order_by
+  arkhambuild_user: order_by
   arkhamdb_id: order_by
   arkhamdb_user: order_by
   base: order_by
@@ -6032,6 +6106,12 @@ select columns of table "campaign_deck"
 enum campaign_deck_select_column {
   """column name"""
   archived
+
+  """column name"""
+  arkhambuild_id
+
+  """column name"""
+  arkhambuild_user
 
   """column name"""
   arkhamdb_id
@@ -6097,6 +6177,8 @@ input type for updating data in table "campaign_deck"
 """
 input campaign_deck_set_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6185,6 +6267,8 @@ input campaign_deck_stream_cursor_input {
 """Initial value of the column from where the streaming should start"""
 input campaign_deck_stream_cursor_value_input {
   archived: Boolean
+  arkhambuild_id: String
+  arkhambuild_user: String
   arkhamdb_id: Int
   arkhamdb_user: Int
   base: Boolean
@@ -6225,6 +6309,12 @@ update columns of table "campaign_deck"
 enum campaign_deck_update_column {
   """column name"""
   archived
+
+  """column name"""
+  arkhambuild_id
+
+  """column name"""
+  arkhambuild_user
 
   """column name"""
   arkhamdb_id
@@ -8513,9 +8603,11 @@ type card_encounter_set {
     where: all_card_bool_exp
   ): all_card_aggregate!
   code: String!
+  icon_url: String
   locale: String!
   name: String!
   official: Boolean!
+  uuid: String
 }
 
 """
@@ -8591,9 +8683,11 @@ input card_encounter_set_bool_exp {
   cards: all_card_bool_exp
   cards_aggregate: all_card_aggregate_bool_exp
   code: String_comparison_exp
+  icon_url: String_comparison_exp
   locale: String_comparison_exp
   name: String_comparison_exp
   official: Boolean_comparison_exp
+  uuid: String_comparison_exp
 }
 
 """
@@ -8612,16 +8706,20 @@ input type for inserting data into table "card_encounter_set"
 input card_encounter_set_insert_input {
   cards: all_card_arr_rel_insert_input
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """aggregate max on columns"""
 type card_encounter_set_max_fields {
   code: String
+  icon_url: String
   locale: String
   name: String
+  uuid: String
 }
 
 """
@@ -8629,15 +8727,19 @@ order by max() on columns of table "card_encounter_set"
 """
 input card_encounter_set_max_order_by {
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
+  uuid: order_by
 }
 
 """aggregate min on columns"""
 type card_encounter_set_min_fields {
   code: String
+  icon_url: String
   locale: String
   name: String
+  uuid: String
 }
 
 """
@@ -8645,8 +8747,10 @@ order by min() on columns of table "card_encounter_set"
 """
 input card_encounter_set_min_order_by {
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
+  uuid: order_by
 }
 
 """
@@ -8673,9 +8777,11 @@ input card_encounter_set_on_conflict {
 input card_encounter_set_order_by {
   cards_aggregate: all_card_aggregate_order_by
   code: order_by
+  icon_url: order_by
   locale: order_by
   name: order_by
   official: order_by
+  uuid: order_by
 }
 
 """primary key columns input for table: card_encounter_set"""
@@ -8692,6 +8798,9 @@ enum card_encounter_set_select_column {
   code
 
   """column name"""
+  icon_url
+
+  """column name"""
   locale
 
   """column name"""
@@ -8699,6 +8808,9 @@ enum card_encounter_set_select_column {
 
   """column name"""
   official
+
+  """column name"""
+  uuid
 }
 
 """
@@ -8722,9 +8834,11 @@ input type for updating data in table "card_encounter_set"
 """
 input card_encounter_set_set_input {
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """
@@ -8741,9 +8855,11 @@ input card_encounter_set_stream_cursor_input {
 """Initial value of the column from where the streaming should start"""
 input card_encounter_set_stream_cursor_value_input {
   code: String
+  icon_url: String
   locale: String
   name: String
   official: Boolean
+  uuid: String
 }
 
 """
@@ -8754,6 +8870,9 @@ enum card_encounter_set_update_column {
   code
 
   """column name"""
+  icon_url
+
+  """column name"""
   locale
 
   """column name"""
@@ -8761,6 +8880,9 @@ enum card_encounter_set_update_column {
 
   """column name"""
   official
+
+  """column name"""
+  uuid
 }
 
 input card_encounter_set_updates {
@@ -17717,6 +17839,7 @@ enum cursor_ordering {
 columns and relationships of "cycle"
 """
 type cycle {
+  chapter: Int
   code: String!
   official: Boolean!
 
@@ -17822,6 +17945,7 @@ type cycle_aggregate_fields {
 
 """aggregate avg on columns"""
 type cycle_avg_fields {
+  chapter: Float
   position: Float
 }
 
@@ -17832,6 +17956,7 @@ input cycle_bool_exp {
   _and: [cycle_bool_exp!]
   _not: cycle_bool_exp
   _or: [cycle_bool_exp!]
+  chapter: Int_comparison_exp
   code: String_comparison_exp
   official: Boolean_comparison_exp
   packs: pack_bool_exp
@@ -17856,6 +17981,7 @@ enum cycle_constraint {
 input type for incrementing numeric columns in table "cycle"
 """
 input cycle_inc_input {
+  chapter: Int
   position: Int
 }
 
@@ -17863,6 +17989,7 @@ input cycle_inc_input {
 input type for inserting data into table "cycle"
 """
 input cycle_insert_input {
+  chapter: Int
   code: String
   official: Boolean
   packs: pack_arr_rel_insert_input
@@ -17873,6 +18000,7 @@ input cycle_insert_input {
 
 """aggregate max on columns"""
 type cycle_max_fields {
+  chapter: Int
   code: String
   position: Int
   real_name: String
@@ -17880,6 +18008,7 @@ type cycle_max_fields {
 
 """aggregate min on columns"""
 type cycle_min_fields {
+  chapter: Int
   code: String
   position: Int
   real_name: String
@@ -18148,6 +18277,7 @@ input cycle_on_conflict {
 
 """Ordering options when selecting data from "cycle"."""
 input cycle_order_by {
+  chapter: order_by
   code: order_by
   official: order_by
   packs_aggregate: pack_aggregate_order_by
@@ -18166,6 +18296,9 @@ select columns of table "cycle"
 """
 enum cycle_select_column {
   """column name"""
+  chapter
+
+  """column name"""
   code
 
   """column name"""
@@ -18182,6 +18315,7 @@ enum cycle_select_column {
 input type for updating data in table "cycle"
 """
 input cycle_set_input {
+  chapter: Int
   code: String
   official: Boolean
   position: Int
@@ -18190,16 +18324,19 @@ input cycle_set_input {
 
 """aggregate stddev on columns"""
 type cycle_stddev_fields {
+  chapter: Float
   position: Float
 }
 
 """aggregate stddev_pop on columns"""
 type cycle_stddev_pop_fields {
+  chapter: Float
   position: Float
 }
 
 """aggregate stddev_samp on columns"""
 type cycle_stddev_samp_fields {
+  chapter: Float
   position: Float
 }
 
@@ -18216,6 +18353,7 @@ input cycle_stream_cursor_input {
 
 """Initial value of the column from where the streaming should start"""
 input cycle_stream_cursor_value_input {
+  chapter: Int
   code: String
   official: Boolean
   position: Int
@@ -18224,6 +18362,7 @@ input cycle_stream_cursor_value_input {
 
 """aggregate sum on columns"""
 type cycle_sum_fields {
+  chapter: Int
   position: Int
 }
 
@@ -18231,6 +18370,9 @@ type cycle_sum_fields {
 update columns of table "cycle"
 """
 enum cycle_update_column {
+  """column name"""
+  chapter
+
   """column name"""
   code
 
@@ -18257,16 +18399,19 @@ input cycle_updates {
 
 """aggregate var_pop on columns"""
 type cycle_var_pop_fields {
+  chapter: Float
   position: Float
 }
 
 """aggregate var_samp on columns"""
 type cycle_var_samp_fields {
+  chapter: Float
   position: Float
 }
 
 """aggregate variance on columns"""
 type cycle_variance_fields {
+  chapter: Float
   position: Float
 }
 
@@ -30015,8 +30160,30 @@ type mutation_root {
   update data of the table: "pack"
   """
   update_pack(
+    """append existing jsonb value of filtered columns with new jsonb value"""
+    _append: pack_append_input
+
+    """
+    delete the field or element with specified path (for JSON arrays, negative integers count from the end)
+    """
+    _delete_at_path: pack_delete_at_path_input
+
+    """
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
+    """
+    _delete_elem: pack_delete_elem_input
+
+    """
+    delete key/value pair or string element. key/value pairs are matched based on their key value
+    """
+    _delete_key: pack_delete_key_input
+
     """increments the numeric columns with given value of the filtered values"""
     _inc: pack_inc_input
+
+    """prepend existing jsonb value of filtered columns with new jsonb value"""
+    _prepend: pack_prepend_input
 
     """sets the columns of the filtered rows to the given values"""
     _set: pack_set_input
@@ -30029,8 +30196,30 @@ type mutation_root {
   update single row of the table: "pack"
   """
   update_pack_by_pk(
+    """append existing jsonb value of filtered columns with new jsonb value"""
+    _append: pack_append_input
+
+    """
+    delete the field or element with specified path (for JSON arrays, negative integers count from the end)
+    """
+    _delete_at_path: pack_delete_at_path_input
+
+    """
+    delete the array element with specified index (negative integers count from
+    the end). throws an error if top level container is not an array
+    """
+    _delete_elem: pack_delete_elem_input
+
+    """
+    delete key/value pair or string element. key/value pairs are matched based on their key value
+    """
+    _delete_key: pack_delete_key_input
+
     """increments the numeric columns with given value of the filtered values"""
     _inc: pack_inc_input
+
+    """prepend existing jsonb value of filtered columns with new jsonb value"""
+    _prepend: pack_prepend_input
 
     """sets the columns of the filtered rows to the given values"""
     _set: pack_set_input
@@ -32902,15 +33091,22 @@ type pack {
     """filter the rows returned"""
     where: all_card_bool_exp
   ): all_card_aggregate!
+  chapter: Int
   code: String!
 
   """An object relationship"""
   cycle: cycle!
   cycle_code: String!
+  icon_url: String
   official: Boolean!
   position: Int!
   real_name: String!
+  replaced: Boolean
   reprint: Boolean
+  reprint_packs(
+    """JSON select path"""
+    path: String
+  ): jsonb
 
   """An array relationship"""
   translations(
@@ -32948,6 +33144,7 @@ type pack {
     where: pack_name_bool_exp
   ): pack_name_aggregate!
   type: String
+  uuid: String
 }
 
 """
@@ -33019,6 +33216,11 @@ input pack_aggregate_order_by {
   variance: pack_variance_order_by
 }
 
+"""append existing jsonb value of filtered columns with new jsonb value"""
+input pack_append_input {
+  reprint_packs: jsonb
+}
+
 """
 input type for inserting array relation for remote table "pack"
 """
@@ -33031,6 +33233,7 @@ input pack_arr_rel_insert_input {
 
 """aggregate avg on columns"""
 type pack_avg_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33038,6 +33241,7 @@ type pack_avg_fields {
 order by avg() on columns of table "pack"
 """
 input pack_avg_order_by {
+  chapter: order_by
   position: order_by
 }
 
@@ -33050,16 +33254,21 @@ input pack_bool_exp {
   _or: [pack_bool_exp!]
   cards: all_card_bool_exp
   cards_aggregate: all_card_aggregate_bool_exp
+  chapter: Int_comparison_exp
   code: String_comparison_exp
   cycle: cycle_bool_exp
   cycle_code: String_comparison_exp
+  icon_url: String_comparison_exp
   official: Boolean_comparison_exp
   position: Int_comparison_exp
   real_name: String_comparison_exp
+  replaced: Boolean_comparison_exp
   reprint: Boolean_comparison_exp
+  reprint_packs: jsonb_comparison_exp
   translations: pack_name_bool_exp
   translations_aggregate: pack_name_aggregate_bool_exp
   type: String_comparison_exp
+  uuid: String_comparison_exp
 }
 
 """
@@ -33073,9 +33282,32 @@ enum pack_constraint {
 }
 
 """
+delete the field or element with specified path (for JSON arrays, negative integers count from the end)
+"""
+input pack_delete_at_path_input {
+  reprint_packs: [String!]
+}
+
+"""
+delete the array element with specified index (negative integers count from the
+end). throws an error if top level container is not an array
+"""
+input pack_delete_elem_input {
+  reprint_packs: Int
+}
+
+"""
+delete key/value pair or string element. key/value pairs are matched based on their key value
+"""
+input pack_delete_key_input {
+  reprint_packs: String
+}
+
+"""
 input type for incrementing numeric columns in table "pack"
 """
 input pack_inc_input {
+  chapter: Int
   position: Int
 }
 
@@ -33084,55 +33316,72 @@ input type for inserting data into table "pack"
 """
 input pack_insert_input {
   cards: all_card_arr_rel_insert_input
+  chapter: Int
   code: String
   cycle: cycle_obj_rel_insert_input
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
+  replaced: Boolean
   reprint: Boolean
+  reprint_packs: jsonb
   translations: pack_name_arr_rel_insert_input
   type: String
+  uuid: String
 }
 
 """aggregate max on columns"""
 type pack_max_fields {
+  chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   position: Int
   real_name: String
   type: String
+  uuid: String
 }
 
 """
 order by max() on columns of table "pack"
 """
 input pack_max_order_by {
+  chapter: order_by
   code: order_by
   cycle_code: order_by
+  icon_url: order_by
   position: order_by
   real_name: order_by
   type: order_by
+  uuid: order_by
 }
 
 """aggregate min on columns"""
 type pack_min_fields {
+  chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   position: Int
   real_name: String
   type: String
+  uuid: String
 }
 
 """
 order by min() on columns of table "pack"
 """
 input pack_min_order_by {
+  chapter: order_by
   code: order_by
   cycle_code: order_by
+  icon_url: order_by
   position: order_by
   real_name: order_by
   type: order_by
+  uuid: order_by
 }
 
 """
@@ -33399,15 +33648,20 @@ input pack_on_conflict {
 """Ordering options when selecting data from "pack"."""
 input pack_order_by {
   cards_aggregate: all_card_aggregate_order_by
+  chapter: order_by
   code: order_by
   cycle: cycle_order_by
   cycle_code: order_by
+  icon_url: order_by
   official: order_by
   position: order_by
   real_name: order_by
+  replaced: order_by
   reprint: order_by
+  reprint_packs: order_by
   translations_aggregate: pack_name_aggregate_order_by
   type: order_by
+  uuid: order_by
 }
 
 """primary key columns input for table: pack"""
@@ -33415,15 +33669,26 @@ input pack_pk_columns_input {
   code: String!
 }
 
+"""prepend existing jsonb value of filtered columns with new jsonb value"""
+input pack_prepend_input {
+  reprint_packs: jsonb
+}
+
 """
 select columns of table "pack"
 """
 enum pack_select_column {
   """column name"""
+  chapter
+
+  """column name"""
   code
 
   """column name"""
   cycle_code
+
+  """column name"""
+  icon_url
 
   """column name"""
   official
@@ -33435,10 +33700,19 @@ enum pack_select_column {
   real_name
 
   """column name"""
+  replaced
+
+  """column name"""
   reprint
 
   """column name"""
+  reprint_packs
+
+  """column name"""
   type
+
+  """column name"""
+  uuid
 }
 
 """
@@ -33447,6 +33721,9 @@ select "pack_aggregate_bool_exp_bool_and_arguments_columns" columns of table "pa
 enum pack_select_column_pack_aggregate_bool_exp_bool_and_arguments_columns {
   """column name"""
   official
+
+  """column name"""
+  replaced
 
   """column name"""
   reprint
@@ -33460,6 +33737,9 @@ enum pack_select_column_pack_aggregate_bool_exp_bool_or_arguments_columns {
   official
 
   """column name"""
+  replaced
+
+  """column name"""
   reprint
 }
 
@@ -33467,17 +33747,23 @@ enum pack_select_column_pack_aggregate_bool_exp_bool_or_arguments_columns {
 input type for updating data in table "pack"
 """
 input pack_set_input {
+  chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
+  replaced: Boolean
   reprint: Boolean
+  reprint_packs: jsonb
   type: String
+  uuid: String
 }
 
 """aggregate stddev on columns"""
 type pack_stddev_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33485,11 +33771,13 @@ type pack_stddev_fields {
 order by stddev() on columns of table "pack"
 """
 input pack_stddev_order_by {
+  chapter: order_by
   position: order_by
 }
 
 """aggregate stddev_pop on columns"""
 type pack_stddev_pop_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33497,11 +33785,13 @@ type pack_stddev_pop_fields {
 order by stddev_pop() on columns of table "pack"
 """
 input pack_stddev_pop_order_by {
+  chapter: order_by
   position: order_by
 }
 
 """aggregate stddev_samp on columns"""
 type pack_stddev_samp_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33509,6 +33799,7 @@ type pack_stddev_samp_fields {
 order by stddev_samp() on columns of table "pack"
 """
 input pack_stddev_samp_order_by {
+  chapter: order_by
   position: order_by
 }
 
@@ -33525,17 +33816,23 @@ input pack_stream_cursor_input {
 
 """Initial value of the column from where the streaming should start"""
 input pack_stream_cursor_value_input {
+  chapter: Int
   code: String
   cycle_code: String
+  icon_url: String
   official: Boolean
   position: Int
   real_name: String
+  replaced: Boolean
   reprint: Boolean
+  reprint_packs: jsonb
   type: String
+  uuid: String
 }
 
 """aggregate sum on columns"""
 type pack_sum_fields {
+  chapter: Int
   position: Int
 }
 
@@ -33543,6 +33840,7 @@ type pack_sum_fields {
 order by sum() on columns of table "pack"
 """
 input pack_sum_order_by {
+  chapter: order_by
   position: order_by
 }
 
@@ -33551,10 +33849,16 @@ update columns of table "pack"
 """
 enum pack_update_column {
   """column name"""
+  chapter
+
+  """column name"""
   code
 
   """column name"""
   cycle_code
+
+  """column name"""
+  icon_url
 
   """column name"""
   official
@@ -33566,15 +33870,46 @@ enum pack_update_column {
   real_name
 
   """column name"""
+  replaced
+
+  """column name"""
   reprint
 
   """column name"""
+  reprint_packs
+
+  """column name"""
   type
+
+  """column name"""
+  uuid
 }
 
 input pack_updates {
+  """append existing jsonb value of filtered columns with new jsonb value"""
+  _append: pack_append_input
+
+  """
+  delete the field or element with specified path (for JSON arrays, negative integers count from the end)
+  """
+  _delete_at_path: pack_delete_at_path_input
+
+  """
+  delete the array element with specified index (negative integers count from
+  the end). throws an error if top level container is not an array
+  """
+  _delete_elem: pack_delete_elem_input
+
+  """
+  delete key/value pair or string element. key/value pairs are matched based on their key value
+  """
+  _delete_key: pack_delete_key_input
+
   """increments the numeric columns with given value of the filtered values"""
   _inc: pack_inc_input
+
+  """prepend existing jsonb value of filtered columns with new jsonb value"""
+  _prepend: pack_prepend_input
 
   """sets the columns of the filtered rows to the given values"""
   _set: pack_set_input
@@ -33585,6 +33920,7 @@ input pack_updates {
 
 """aggregate var_pop on columns"""
 type pack_var_pop_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33592,11 +33928,13 @@ type pack_var_pop_fields {
 order by var_pop() on columns of table "pack"
 """
 input pack_var_pop_order_by {
+  chapter: order_by
   position: order_by
 }
 
 """aggregate var_samp on columns"""
 type pack_var_samp_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33604,11 +33942,13 @@ type pack_var_samp_fields {
 order by var_samp() on columns of table "pack"
 """
 input pack_var_samp_order_by {
+  chapter: order_by
   position: order_by
 }
 
 """aggregate variance on columns"""
 type pack_variance_fields {
+  chapter: Float
   position: Float
 }
 
@@ -33616,6 +33956,7 @@ type pack_variance_fields {
 order by variance() on columns of table "pack"
 """
 input pack_variance_order_by {
+  chapter: order_by
   position: order_by
 }
 
@@ -60830,7 +61171,8 @@ type UpgradeDeckOutput {
 }
 
 input UploadLocalCampaignDeckInput {
-  arkhamDbId: Int!
+  arkhamBuildId: String
+  arkhamDbId: Int
   localDeckId: String!
 }
 
